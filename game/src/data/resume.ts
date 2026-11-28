@@ -132,16 +132,18 @@ export const JOURNEY: Chapter[] = [
     datetime: '2024-08',
     role: 'Data & Backend Engineer · full time',
     title: 'Building a platform from day one',
-    lead: 'My team was set up to move the bank’s corporate payments data off a legacy batch stack and onto one real-time platform in Java, and I was one of its first developers. Streaming was new to all of us, and it’s harder than batch: you can’t rerun a stream overnight, so it has to recover from a failure without losing or doubling a payment.',
+    lead: 'My team was set up to move the bank’s corporate payments data off a legacy batch stack and onto one real-time platform in Java, and I was one of its first developers. The team has grown from about 10 people to 80 since. Streaming was new to all of us, and it’s harder than batch: you can’t rerun a stream overnight, so it has to recover from a failure without losing or doubling a payment.',
     metrics: [],
     points: [
       'My proof-of-concept Flink and Kafka Streams code became the template the team built its services on.',
       'My first big delivery was tokenising sensitive customer data in UK payment flows. Then I built the jurisdiction controls that decide where payment data may be processed.',
       'I set up dashboards and alerts on ELK and Snowflake that flag a service going down or using too much, and wrote the 60-step start-of-day checklist and the alert runbooks.',
-      'Some bugs took real digging. A cache connection that dropped about once an hour turned out to be credentials rotating three layers down.',
-      'The stack was new to the whole team, so I ran sessions on Java and streaming for colleagues moving over from the old platform.',
+      'Some bugs took real digging: duplicate records that came from how our shared framework behaved when pods rebalanced, a release that kept starting from the previous build’s checkpoint, and a cache connection that dropped about once an hour because credentials were rotating three layers down.',
+      'I connected the bank’s approved AI coding assistant to our ticketing system, so a task goes from ticket to plan to code against a written spec.',
+      'The stack was new to the whole team, so I ran three or four sessions on Java and streaming for 20 to 30 colleagues moving over from the old platform.',
+      'Several recognitions on the bank’s internal recognition platform, from my team and from my internship team.',
     ],
-    outcome: 'Promoted from BA3 to BA4 in 2025.',
+    outcome: 'Promoted from BA3 to BA4 in March 2025.',
     tags: ['Java', 'Spring Boot', 'Kafka', 'Kafka Streams', 'Flink', 'ELK', 'Snowflake', 'AWS'],
   },
   {
@@ -151,10 +153,10 @@ export const JOURNEY: Chapter[] = [
     datetime: '2026',
     role: 'Data & Backend Engineer · BA4',
     title: 'The payment lineage engine',
-    lead: 'Our platform takes payment data from about 20 source systems, and each one records a payment under its own ID. The lineage engine works out, live, which events belong to the same payment and rebuilds its whole journey. Showing that path is the main point of our platform: it’s built so clients and other teams can see where a payment went, and so the payments team can trace its whole life cycle in an incident, to fix the problem or prove nothing was lost. I designed it from a blank page, and I own it end to end.',
+    lead: 'Our platform takes payment data from about 20 source systems, and each one records a payment under its own ID. The lineage engine works out, live, which events belong to the same payment and rebuilds its whole journey. Showing that path is the main point of our platform: it’s built so clients and other teams can see where a payment went, and so the payments team can trace its whole life cycle in an incident, to fix the problem or prove nothing was lost. I designed it from a blank page, I own it end to end, and it’s in production.',
     metrics: [
       { value: '~20', label: 'source systems, by design' },
-      { value: '100s of millions', label: 'events a day, by design' },
+      { value: '100s of millions', label: 'payments a day, in testing' },
     ],
     hard: [
       'Events arrive out of order, and some arrive late.',
@@ -166,6 +168,8 @@ export const JOURNEY: Chapter[] = [
       'Lua scripts update the live state in Redis atomically, and distributed locks guard every merge.',
       'A second tier on DynamoDB keeps what outlives the in-memory store.',
       'I gathered the requirements from several business analysts, built the cost model for approval, and ran system and performance testing with two partner teams.',
+      'When it grew too big for one person, I split the remaining work among four teammates and kept the pieces fitting together.',
+      'I also set up Snowflake’s Cortex AI to answer questions about our data, and wrote the queries it runs.',
       'This year I also built a connector that brings ISO 20022 payment messages from IBM MQ into Kafka. The framework team reused it as the base for their generic version.',
     ],
     tags: ['Flink', 'Kafka', 'Redis', 'Lua', 'DynamoDB', 'IBM MQ', 'ISO 20022'],
@@ -176,7 +180,7 @@ export const JOURNEY: Chapter[] = [
     when: 'Along the way',
     role: 'Internal hackathon · team entry',
     title: 'A loan-rollover prototype in 24 hours',
-    lead: 'Another team was rolling over loans and their interest payments by hand. In the bank’s internal hackathon, my team built a working prototype that does it automatically. We didn’t win, but that team’s director plans to use the idea.',
+    lead: 'Another team was rolling over loans and their interest payments by hand. In the bank’s internal hackathon, my team built a working prototype that does it automatically. We didn’t win, but that team’s director flew in from Glasgow to meet us about putting it into use.',
     metrics: [
       { value: '~95%', label: 'faster rollovers (estimate)' },
       { value: '~2,000 h', label: 'manual work saved a month (estimate)' },
@@ -194,37 +198,74 @@ export const PROJECTS: Project[] = [
     when: '2026',
     role: 'Founder. I run the product and operations, sign up the first providers and approve every change; Claude Code writes most of the code.',
     summary:
-      'Post what you need, a plumber, a cook, an electrician, and verified people nearby accept the job or send a quote. It’s been live on Google Play since October 2026, starting in Haldwani, and it’s coming soon to iPhone.',
+      'I couldn’t find a good cook in Pune, and the listing apps take a big cut and set the price themselves. Back home in Haldwani it works on who you know: there’s always a guy who knows a guy. Enlacey is that, as an app: post any job, from a plumber or a cook to a teacher or a pandit, and verified people nearby accept it or send a quote.',
     points: [
-      'A job goes out to many providers at once, and exactly one gets it. Every write that touches a job locks its row first, so two people tapping Accept at the same moment can’t both win.',
-      'Search handles Hindi, English and the mix of the two people actually type, typos included, all inside Postgres.',
-      'Providers get verified in steps, from phone number to background check, and online payments stay switched off until the paperwork is done.',
-      'The whole app works in English and in Hindi.',
+      'Live on Google Play since October 2026, starting in Haldwani. A deliberately small first rollout so far: 27 providers, 70+ jobs done and about 50 downloads.',
+      'The wider launch starts in December 2026, and the iPhone app is on its way.',
+      'How it makes sure only one provider gets each job, and how its search copes with Hinglish, is on the blog.',
     ],
     stack: ['TypeScript', 'NestJS', 'PostgreSQL · PostGIS · pgvector', 'Redis · BullMQ', 'Expo · React Native', 'Next.js', 'AWS'],
     links: [
       { label: 'Google Play', href: PLAY_STORE },
       { label: 'enlacey.com', href: 'https://enlacey.com' },
+      { label: 'One provider per job', href: 'https://naman-gururani.github.io/blog/exactly-one-provider-gets-the-job/' },
+      { label: 'Hinglish search', href: 'https://naman-gururani.github.io/blog/searching-in-hinglish/' },
     ],
     size: 'lg',
   },
   {
+    id: 'jarvis',
+    name: 'Jarvis',
+    kicker: 'MY AI MANAGER · IN DAILY USE',
+    when: '2026',
+    role: 'Built it for myself, with Claude Code',
+    summary:
+      'Between a full-time job, a startup and everything else, one part of my life kept quietly starving another. Jarvis is the manager I built to stop that: an AI agent on my laptop that I talk to on Telegram.',
+    points: [
+      'It plans my day with me each morning, checks in every four hours, reminds me to the minute and nudges me as deadlines get close.',
+      'From my phone I can hand work to any of my Claude Code sessions and get their replies back. Voice notes get transcribed on the laptop.',
+      'In daily use since late September 2026.',
+    ],
+    stack: ['Claude Code', 'Node.js', 'Telegram', 'Python', 'Claude cloud routines'],
+    links: [],
+    size: 'md',
+  },
+  {
+    id: 'remindme',
+    name: 'RemindMe',
+    kicker: 'IN TESTING · ANDROID',
+    when: '2026',
+    role: 'Building it, with Claude Code',
+    summary:
+      'When I left home for college, my parents started travelling without me, and they expected me to keep calling while they were on the road. I kept forgetting. RemindMe does that check-in for families: during a trip the traveller’s phone asks every half hour if they’re all right, one tap tells the family, and if nobody answers, the family gets an alert with the live location.',
+    points: [
+      'It also flags a trip that goes off its route or stops too long, for anyone travelling alone.',
+      'Started on 21 November 2026. It runs end to end on Android in testing; the first real family trip is still to come.',
+    ],
+    stack: ['React Native (Expo)', 'Cloudflare Workers · Durable Objects · D1', 'Firebase Cloud Messaging'],
+    links: [],
+    size: 'md',
+  },
+  {
     id: 'oss',
     name: 'Open source',
-    kicker: '3 PRS MERGED',
+    kicker: '3 MERGED · 1 APPROVED · 2 IN REVIEW',
     when: '2026',
     role: 'Contributor',
-    summary: 'I like fixing things in tools other people depend on. Three of my pull requests have been merged so far.',
+    summary: 'I like fixing things in tools other people depend on.',
     points: [
-      'Conductor: swapped a regex that could hang on crafted input for a linear scanner, closing a high-severity security alert. Shipped in v3.32.5.',
-      'Docling Java: the client’s async calls can now run on your own Executor. Shipped in v0.7.0.',
-      'Docling: LaTeX conversion now keeps the spacing and paragraphs around inline macros.',
+      'Merged: Conductor, a regex that could hang on crafted input swapped for a linear scanner (a high-severity security fix, shipped in v3.32.5); Docling Java, async calls that can run on your own Executor (shipped in v0.7.0); Docling, LaTeX spacing around inline macros.',
+      'Approved: Docling, a numbered-list bug in its PowerPoint reader where one empty paragraph pushed every later number up by one.',
+      'In review: Apache Airflow, a KeyError for undeclared outlets; BullMQ, retrying a Postgres deadlock.',
     ],
-    stack: ['Java', 'Python'],
+    stack: ['Java', 'Python', 'TypeScript'],
     links: [
       { label: 'Conductor #1654', href: 'https://github.com/conductor-oss/conductor/pull/1654' },
       { label: 'Docling Java #691', href: 'https://github.com/docling-project/docling-java/pull/691' },
       { label: 'Docling #4340', href: 'https://github.com/docling-project/docling/pull/4340' },
+      { label: 'Docling #5668', href: 'https://github.com/docling-project/docling/pull/5668' },
+      { label: 'Airflow #77728', href: 'https://github.com/apache/airflow/pull/77728' },
+      { label: 'BullMQ #5246', href: 'https://github.com/taskforcesh/bullmq/pull/5246' },
     ],
     size: 'md',
   },
@@ -236,7 +277,7 @@ export const PROJECTS: Project[] = [
     role: 'Designed and directed it; built spec-first with Claude Code',
     summary:
       'A pixel-art fairground: win a Wordle ticket at the gate, ride my career on a rollercoaster and pull projects out of a claw machine. Every game has a skip button, because nobody should need to be good at games to read a résumé.',
-    points: ['About 1,200 automated tests, in strict TypeScript.', 'Works on phones, with a guided walk to every attraction.'],
+    points: ['Works on phones, with a guided walk to every attraction.'],
     stack: ['TypeScript', 'Phaser 3', 'Vite', 'Vitest'],
     links: [
       { label: 'Play it', href: '/play/' },
@@ -247,29 +288,16 @@ export const PROJECTS: Project[] = [
   {
     id: 'healthcare',
     name: 'Healthcare Assistance (AI/ML)',
-    kicker: 'FINAL-YEAR PROJECT · PAPER',
-    role: 'Team lead, supervised by Ms. Anjali Malik',
+    kicker: 'FINAL-YEAR PROJECT',
+    role: 'Team lead: I wrote the code and the presentation and ran the team. Supervised by Ms. Anjali Malik.',
     summary:
-      'A system that helps doctors make decisions with machine learning. It was my final-year project, and we wrote it up as a paper with my supervisor.',
+      'A chatbot that works out what a patient is asking, served through Flask, plus disease prediction with decision-tree and random-forest models. Meant as a second opinion for doctors.',
     points: [
-      'Validated the model with cross-validation on held-out data.',
-      'Meant as a second opinion for doctors.',
+      'Our paper on it was accepted after peer review at ICAC2N 2024, an IEEE conference.',
       'Graded O, the top grade. My teammates picked me to lead again after our minor project.',
     ],
-    stack: ['Python', 'Machine learning'],
+    stack: ['Python', 'Flask', 'Decision trees · random forests'],
     links: [],
-    size: 'md',
-  },
-  {
-    id: 'safestride',
-    name: 'Safe Stride',
-    kicker: 'PROJECT · SHIPPED',
-    role: 'Built it',
-    summary:
-      'A safety app for elderly people. It tracks location in real time, spots falls with the phone’s accelerometer and sends an SOS to emergency services on its own.',
-    points: ['Location tracking, fall detection, automatic SOS and a live map, in one app.'],
-    stack: ['Geolocation', 'Sensors', 'Twilio', 'Leaflet'],
-    links: [{ label: 'GitHub', href: 'https://github.com/Naman-Gururani/Safe-Stride' }],
     size: 'md',
   },
   {
@@ -277,9 +305,9 @@ export const PROJECTS: Project[] = [
     name: 'Flight Delay Predictor',
     kicker: 'MINOR PROJECT',
     role: 'Team lead, guided by Ms. Anjali Malik',
-    summary: 'My minor project: a machine-learning model that predicts flight delays. I led the team, and it was graded O.',
+    summary: 'My minor project: decision-tree and random-forest models that predict flight delays from 2022 US flight data and the weather. I led the team, and it was graded O.',
     points: [],
-    stack: ['Python', 'Machine learning'],
+    stack: ['Python', 'Decision trees · random forests'],
     links: [],
     size: 'md',
   },
@@ -294,15 +322,21 @@ export const EDUCATION = {
   completed: 'May 2024',
   cgpa: '9.63 / 10',
   sgpa: 'SGPA 10.00 / 10 in two semesters',
-  rank: 'Among the top 5% of rank holders in the B.Tech CSE programme, batch 2020–2024 (4,000+ students across all branches)',
+  rank: 'Top 5% of the university’s B.Tech CSE batch of 2020–2024, of more than 4,000 students',
   rankSource: 'Certified by the university’s Controller of Examinations',
   courses: [{ name: 'Database Management Systems', grade: 'O' }],
+  certifications: [
+    'NPTEL (IIT Madras): Programming, Data Structures and Algorithms using Python, Elite with silver medal, 2023',
+    'NPTEL (IIT Kharagpur): Database Management System, Elite, 2022',
+    '100xDevs: Full Stack Web Development, 2024',
+  ],
 } as const
 
+/** The final-year project's paper: accepted, never published, so never listed as a publication. */
 export const PUBLICATION = {
   title: 'Healthcare Assistance Using AIML',
-  with: 'Ms. Anjali Malik, SRM Institute of Science and Technology',
-  note: 'Written up from the final-year project I led: a system that helps doctors make decisions, validated with cross-validation on held-out data.',
+  authors: 'Vishal Dubey, Manas Gangwar, Anjali Malik, Naman Gururani, Aneesh Tripathi',
+  note: 'Accepted after peer review at ICAC2N 2024, an IEEE conference. Written up from the final-year project I led.',
 } as const
 
 export const COURSEWORK: string[] = [
@@ -322,14 +356,19 @@ export const ACTIVITIES: Activity[] = [
   {
     what: 'Class representative',
     where: 'B.Tech CSE, SRM IST',
-    when: 'B.Tech',
-    detail: 'The go-between for my section and the faculty.',
+    when: '2020–2024',
+    detail: 'For my section of 60, all four years: the go-between for the class and the faculty.',
   },
   {
     what: 'Technical core team',
     where: 'GeeksforGeeks student chapter, SRM IST',
-    when: '2022–2024',
+    when: '2022–2023',
     detail: 'Ran club events.',
+  },
+  {
+    what: 'Core member',
+    where: 'CodeChef student chapter, SRM IST',
+    when: 'B.Tech',
   },
   {
     what: 'Core team, management',
@@ -345,23 +384,35 @@ export const ACTIVITIES: Activity[] = [
   {
     what: 'Smart India Hackathon',
     where: 'India’s national student hackathon',
-    when: 'B.Tech',
+    when: '2023',
     detail: 'Took part with a team from SRM.',
   },
   {
     what: 'Project lead, twice',
     where: 'Minor and major projects, SRM IST',
     when: 'B.Tech',
-    detail: 'Both graded O; the major project became the paper.',
+    detail: 'Both graded O.',
+  },
+  {
+    what: 'HelpUs Foundation',
+    where: 'The charity my parents started in 2011',
+    when: 'Volunteering',
+    detail: 'It pays fees, books and food for orphaned and very poor students, more than 100 so far. I taught computers and English at my mother’s government school, which doesn’t teach them.',
+  },
+  {
+    what: 'Tree planting and clean-up drives',
+    where: 'With Barclays volunteers',
+    when: 'Volunteering',
   },
 ]
 
 export const SKILLS: { label: string; items: string[] }[] = [
   { label: 'Languages', items: ['Java', 'Python', 'TypeScript', 'SQL', 'C++'] },
   { label: 'Streaming', items: ['Apache Kafka', 'Kafka Streams', 'Apache Flink', 'IBM MQ'] },
-  { label: 'Data', items: ['Redis', 'DynamoDB', 'PostgreSQL', 'Snowflake', 'Teradata'] },
+  { label: 'Data', items: ['Redis', 'DynamoDB', 'PostgreSQL', 'Snowflake · Cortex AI', 'Teradata'] },
   { label: 'Backend & platform', items: ['Spring Boot', 'NestJS', 'AWS', 'Docker', 'Linux', 'ELK', 'Git'] },
   { label: 'How I work', items: ['Spec-first design', 'AI-assisted development'] },
+  { label: 'Spoken', items: ['English', 'Hindi', 'Russian (beginner)'] },
 ]
 
 export const POSTS: Post[] = [

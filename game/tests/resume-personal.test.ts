@@ -102,7 +102,7 @@ describe('projects and the blog', () => {
 describe('education and skills', () => {
   it('keeps the rank, the paper and the semesters in Education', () => {
     const edu = text('#education')
-    expect(edu).toContain('4,000+')
+    expect(edu).toContain('more than 4,000 students')
     expect(edu).toContain(R.PUBLICATION.title)
   })
 
@@ -179,13 +179,15 @@ describe('v6.1 review fixes', () => {
   })
 
   it('claims only what Enlacey actually runs and where it is live', () => {
-    expect(all).not.toMatch(/vector matching|Pune/)
+    // "Pune" is where he lives now; the app is live in Haldwani only
+    expect(all).not.toMatch(/vector matching|Haldwani and Pune/)
     expect(text('#p-enlacey')).toMatch(/Haldwani/)
   })
 
   it('states the ~20 systems as the platform’s design, and puts the 4,000+ across all branches', () => {
     expect(all).not.toMatch(/One corporate payment passes through about 20 systems/)
-    expect(text('#education')).toContain('4,000+ students across all branches')
+    expect(text('#education')).toContain('of more than 4,000 students')
+    expect(text('#education')).not.toMatch(/across all branches/)
   })
 
   it('leaves out the timezone story Naman removed from his letter, and the undated hackathon year', () => {
@@ -232,5 +234,43 @@ describe('v7: the résumé is the site root (Naman, 28 Nov)', () => {
   it('points "Source" at the game’s new home', () => {
     const src = [...doc.querySelectorAll('#p-fair a')].find((a) => a.textContent === 'Source')
     expect(src?.getAttribute('href')).toBe('https://github.com/Naman-Gururani/Naman-Gururani.github.io/tree/main/game')
+  })
+})
+
+describe('v7.1: the site matches the résumé he is submitting (29 Nov)', () => {
+  it('shows the paper as accepted at ICAC2N 2024, never as a publication', () => {
+    expect(text('#paper')).toMatch(/accepted after peer review at ICAC2N 2024, an IEEE conference/i)
+    expect(doc.body.textContent).not.toMatch(/publication|co-authored paper|published/i)
+  })
+
+  it('dates the GeeksforGeeks core team from the certificate', () => {
+    const gfg = [...doc.querySelectorAll('#leadership .act')].find((a) => /GeeksforGeeks/.test(a.textContent ?? ''))
+    expect(gfg?.textContent).toContain('2022–2023')
+  })
+
+  it('lists the projects he chose, in his order, without Safe Stride', () => {
+    expect([...doc.querySelectorAll('#projects .card')].map((c) => c.id)).toEqual([
+      'p-enlacey', 'p-jarvis', 'p-remindme', 'p-oss', 'p-fair', 'p-healthcare', 'p-flight',
+    ])
+  })
+
+  it('gives Enlacey its first numbers and RemindMe its honest stage', () => {
+    expect(text('#p-enlacey')).toMatch(/27 providers/)
+    expect(text('#p-enlacey')).toMatch(/70\+ jobs/)
+    expect(text('#p-remindme')).toMatch(/first real family trip is still to come/)
+  })
+
+  it('links every open-source PR, merged or not', () => {
+    const prs = [...doc.querySelectorAll('#p-oss a')].map((a) => a.getAttribute('href'))
+    for (const u of [
+      'https://github.com/docling-project/docling/pull/5668',
+      'https://github.com/apache/airflow/pull/77728',
+      'https://github.com/taskforcesh/bullmq/pull/5246',
+    ]) expect(prs).toContain(u)
+  })
+
+  it('carries the languages he speaks and his volunteering', () => {
+    expect(text('#skills')).toMatch(/Russian \(beginner\)/)
+    expect(text('#leadership')).toMatch(/HelpUs Foundation/)
   })
 })

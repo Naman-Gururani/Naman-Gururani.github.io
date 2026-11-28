@@ -37,7 +37,7 @@ describe('the résumé record', () => {
     expect(R.EDUCATION.cgpa).toBe('9.63 / 10')
     expect(R.EDUCATION.rank).toMatch(/top 5%/i)
     // The certificate states no size; Naman looked it up (2026-11-16): 4,000+.
-    expect(R.EDUCATION.rank).toContain('4,000+ students')
+    expect(R.EDUCATION.rank).toContain('of more than 4,000 students')
     // …and it lives in Education, not in the intro or on the card (v6.1)
     expect(JSON.stringify(R.PERSON) + JSON.stringify(R.CARD)).not.toMatch(/top 5%|rank/i)
   })
@@ -71,7 +71,8 @@ describe('the résumé record', () => {
 
 describe('review fixes (v6 final review)', () => {
   it('words the rank as certified everywhere, including the summary', () => {
-    expect(R.EDUCATION.rank).toMatch(/top 5% of rank holders/i)
+    // his wording for every version (28 Nov): the certificate's top 5%, of the CSE batch alone
+    expect(R.EDUCATION.rank).toMatch(/^Top 5% of the university’s B\.Tech CSE batch of 2020–2024/)
     expect(ALL).not.toMatch(/top 5% of (my )?batch/i)
   })
 
@@ -80,7 +81,5 @@ describe('review fixes (v6 final review)', () => {
   it('claims only what the fact sheet supports', () => {
     for (const p of [/made their standard/i, /taught myself/i, /after a year/i, /days late/i, /support teams follow/i, /coordinated the teammates/i])
       expect(ALL).not.toMatch(p)
-    const rep = R.ACTIVITIES.find((a) => a.what === 'Class representative')!
-    expect(rep.when).not.toMatch(/\d/)
   })
 })

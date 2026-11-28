@@ -196,10 +196,11 @@ function education(): string {
 <div><dt>Completed</dt><dd>${esc(e.completed)}</dd></div>
 </dl>
 <p class="edu-courses"><span class="label">Selected grades</span> ${e.courses.map((c) => `${esc(c.name)}: <b>${esc(c.grade)}</b>`).join(' · ')} · Major project: <b>O</b> · Minor project: <b>O</b></p>
+<p class="edu-certs"><span class="label">Certifications</span> ${e.certifications.map(esc).join(' · ')}</p>
 <div class="paper" id="paper">
-<p class="label">Paper</p>
+<p class="label">Final-year project paper</p>
 <p class="paper-title">“${esc(p.title)}”</p>
-<p class="paper-with">Co-authored with ${esc(p.with)}</p>
+<p class="paper-with">${esc(p.authors)}</p>
 <p class="paper-note">${esc(p.note)}</p>
 </div>
 </article>`,

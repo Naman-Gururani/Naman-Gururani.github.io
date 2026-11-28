@@ -3504,3 +3504,13 @@ details > summary::-webkit-details-marker {
 :root[data-theme='light'] .silk {
   opacity: 0.55;
 }
+
+.edu-certs {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+
+.edu-certs .label {
+  margin-right: 8px;
+}

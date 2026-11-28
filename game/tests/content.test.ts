@@ -194,7 +194,7 @@ describe('every zone', () => {
     const body = (vault.content.body ?? []).join(' ')
     for (const fact of ['Haldwani', 'since October 2026', 'iPhone']) {
       expect(body, `the Enlacey card no longer says "${fact}"`).toContain(fact)
-      expect(enlacey.summary, `resume.ts no longer says "${fact}"`).toContain(fact)
+      expect(enlacey.summary + ' ' + enlacey.points.join(' '), `resume.ts no longer says "${fact}"`).toContain(fact)
     }
     expect(vault.content.links).toEqual([
       { label: 'Google Play', value: 'Enlacey on Google Play', href: 'https://play.google.com/store/apps/details?id=com.enlacey.app', ext: true },

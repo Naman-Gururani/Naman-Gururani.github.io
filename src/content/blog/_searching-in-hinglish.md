@@ -1,6 +1,6 @@
 ---
-title: "Searching in Hinglish: hybrid keyword and semantic search on Postgres"
-description: "How Enlacey turns queries like plamber, nal theek karne wala and बिजली into the right trade, using full-text, trigram and vector search inside one Postgres database."
+title: "Searching in Hinglish: typo-proof search in plain Postgres"
+description: "How Enlacey turns queries like plamber, nal theek karne wala and बिजली into the right trade with full-text, trigram and edit-distance matching in one Postgres database, and why its vector search is built but switched off."
 pubDate: 2026-11-20
 tags: ["postgres", "search", "pgvector", "enlacey"]
 draft: true

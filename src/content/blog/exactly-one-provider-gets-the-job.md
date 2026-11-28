@@ -1,12 +1,10 @@
 ---
 title: "Exactly one provider gets the job: first-accept-wins in Postgres"
 description: "How Enlacey makes sure that when a job goes out to ten providers at once, exactly one of them ends up with the booking, using four layers in plain Postgres."
-pubDate: 2026-11-20
+pubDate: 2026-11-28
 tags: ["postgres", "concurrency", "typescript", "enlacey"]
-draft: true
 ---
 
-<!-- DRAFT for Naman: read, edit into your own words, then rename without the leading "_" and set pubDate to publish. Every claim is from docs/case-study.md in the Enlacey repo. -->
 
 [Enlacey](https://enlacey.com) is the local-services marketplace I am building for my hometown. You post what you need, a cook, a plumber, an electrician, and verified providers nearby accept it. It has been live on Google Play since October 2026, launching in Haldwani, with iPhone coming soon. It is early and small. Most of the code is written by an AI engineering partner (Claude Code); I design the system, make the decisions and click every merge.
 

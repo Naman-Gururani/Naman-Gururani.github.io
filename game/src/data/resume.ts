@@ -366,6 +366,20 @@ export const SKILLS: { label: string; items: string[] }[] = [
 
 export const POSTS: Post[] = [
   {
+    title: 'Exactly one provider gets the job: first-accept-wins in Postgres',
+    href: 'https://naman-gururani.github.io/blog/exactly-one-provider-gets-the-job/',
+    date: '2026-11-28',
+    description: 'How Enlacey makes sure that when a job goes out to ten providers at once, exactly one of them ends up with the booking, using four layers in plain Postgres.',
+    tags: ['postgres', 'concurrency', 'typescript', 'enlacey'],
+  },
+  {
+    title: 'Searching in Hinglish: typo-proof search in plain Postgres',
+    href: 'https://naman-gururani.github.io/blog/searching-in-hinglish/',
+    date: '2026-11-28',
+    description: 'How Enlacey turns queries like plamber, nal theek karne wala and बिजली into the right trade with full-text, trigram and edit-distance matching in one Postgres database, and why its vector search is built but switched off.',
+    tags: ['postgres', 'search', 'pgvector', 'enlacey'],
+  },
+  {
     title: 'Building a portfolio you can walk around',
     href: 'https://naman-gururani.github.io/blog/building-a-portfolio-thats-a-game/',
     date: '2026-09-01',

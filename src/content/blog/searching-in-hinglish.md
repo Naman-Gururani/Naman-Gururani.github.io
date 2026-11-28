@@ -1,12 +1,10 @@
 ---
 title: "Searching in Hinglish: typo-proof search in plain Postgres"
 description: "How Enlacey turns queries like plamber, nal theek karne wala and बिजली into the right trade with full-text, trigram and edit-distance matching in one Postgres database, and why its vector search is built but switched off."
-pubDate: 2026-11-20
+pubDate: 2026-11-28
 tags: ["postgres", "search", "pgvector", "enlacey"]
-draft: true
 ---
 
-<!-- DRAFT for Naman: read, edit into your own words, then rename without the leading "_" and set pubDate to publish. Every claim is from docs/case-study.md in the Enlacey repo. -->
 
 [Enlacey](https://enlacey.com) is a local-services marketplace: post what you need, and verified providers nearby accept it. It has been live on Google Play since October 2026, launching in Haldwani, with iPhone coming soon. It is early and small. Most of the code is written by an AI engineering partner (Claude Code), while I design the system and make the calls.
 

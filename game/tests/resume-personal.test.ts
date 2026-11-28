@@ -215,3 +215,22 @@ describe('v6.2 (Naman, 17 Nov)', () => {
     expect(doc.querySelectorAll('.scene svg.silk path').length).toBeGreaterThan(20)
   })
 })
+
+describe('v7: the résumé is the site root (Naman, 28 Nov)', () => {
+  const html = renderResume()
+
+  it('never sends a reader to the old /portfolio/ address', () => {
+    expect(html).not.toMatch(/["(]\/portfolio\//)
+    expect(html).not.toMatch(/github\.io\/portfolio/)
+  })
+
+  it('links the game at /play/ and has no "Homepage" link back to itself', () => {
+    expect(doc.querySelector('.ticket')?.getAttribute('href')).toBe('/play/')
+    expect([...doc.querySelectorAll('a')].some((a) => /^Homepage$/.test(a.textContent?.trim() ?? ''))).toBe(false)
+  })
+
+  it('points "Source" at the game’s new home', () => {
+    const src = [...doc.querySelectorAll('#p-fair a')].find((a) => a.textContent === 'Source')
+    expect(src?.getAttribute('href')).toBe('https://github.com/Naman-Gururani/Naman-Gururani.github.io/tree/main/game')
+  })
+})

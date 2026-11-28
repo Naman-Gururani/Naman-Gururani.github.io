@@ -1,5 +1,7 @@
 name: Deploy to GitHub Pages
 
+# One artifact for the whole site: Astro builds the blog into dist/, then the
+# game/ project (Vite) adds the résumé at / and the game at /play/ on top.
 on:
   push:
     branches: [main]
@@ -10,14 +12,34 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Install, build, and upload site
-        uses: withastro/action@v6
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            game/package-lock.json
+      - name: Install
+        run: npm ci && npm ci --prefix game
+      - name: Test (site and game)
+        run: npm test
+      - name: Build (blog, then résumé and game)
+        run: npm run build
+      - name: Upload
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
 
   deploy:
     needs: build

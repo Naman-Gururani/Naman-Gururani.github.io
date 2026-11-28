@@ -4,7 +4,9 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://naman-gururani.github.io',
-  integrations: [sitemap()],
+  // The résumé (/) and the game (/play/) are built by game/ with Vite into the
+  // same dist, after this build; list them so the sitemap still has them.
+  integrations: [sitemap({ customPages: ['https://naman-gururani.github.io/', 'https://naman-gururani.github.io/play/'] })],
   markdown: {
     shikiConfig: {
       // One theme per skin, not one dark theme on both. `defaultColor:

@@ -19,8 +19,8 @@ import {
   type Project,
 } from '../data/resume'
 
-export const SITE = 'https://naman-gururani.github.io/portfolio/'
-export const GAME = '/portfolio/play/'
+export const SITE = 'https://naman-gururani.github.io/'
+export const GAME = '/play/'
 
 /** Escape text for HTML element content and double-quoted attributes. */
 export const esc = (s: string): string =>
@@ -138,7 +138,7 @@ function ticket(): string {
 <span class="ticket-copy">Win a Wordle ticket at the gate, ride my career on a rollercoaster and pull projects out of a claw machine. Every game can be skipped, and it works on phones.</span>
 <span class="ticket-go">Enter the fair <span aria-hidden="true">▶</span></span>
 </span>
-<span class="ticket-shot"><img src="/portfolio/resume/fair.webp" width="480" height="300" loading="lazy" decoding="async" alt="The entrance plaza of the game’s pixel-art fairground: a fountain, the Word Forge stall, snack stands, bunting and the Naman’s World Fair gate."></span>
+<span class="ticket-shot"><img src="/resume/fair.webp" width="480" height="300" loading="lazy" decoding="async" alt="The entrance plaza of the game’s pixel-art fairground: a fountain, the Word Forge stall, snack stands, bunting and the Naman’s World Fair gate."></span>
 </a>
 </section>`
 }
@@ -279,7 +279,7 @@ function contact(): string {
 <p class="contact-line">Building something, or hiring? Email me.</p>
 <p class="contact-sub">I’m open to new opportunities, looking at ${esc(PERSON.openTo.slice(0, -1).join(', '))} and ${esc(PERSON.openTo[PERSON.openTo.length - 1])} work.</p>
 <p class="contact-mail"><a href="mailto:${esc(PERSON.email)}">${esc(PERSON.email)}</a></p>
-<p class="contact-links">${link(PERSON.github, 'GitHub', 'arrow')}${link(PERSON.linkedin, 'LinkedIn', 'arrow')}${link(PERSON.blog, 'Blog', 'arrow')}${link(PERSON.site, 'Homepage', 'arrow')}</p>
+<p class="contact-links">${link(PERSON.github, 'GitHub', 'arrow')}${link(PERSON.linkedin, 'LinkedIn', 'arrow')}${link(PERSON.blog, 'Blog', 'arrow')}</p>
 </div>`,
   )
 }
@@ -287,7 +287,7 @@ function contact(): string {
 function footer(): string {
   return `<footer class="foot">
 <p>© 2026 ${esc(PERSON.name)} · Updated ${esc(UPDATED)} · Built with Vite, no framework.</p>
-<p><a href="${GAME}">Play the game</a> · ${link(PERSON.site, 'Homepage')}</p>
+<p><a href="${GAME}">Play the game</a> · ${link(PERSON.blog, 'Blog')}</p>
 </footer>`
 }
 

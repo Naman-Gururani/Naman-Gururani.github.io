@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Moved to naman-gururani.github.io</title>
+    <link rel="canonical" href="https://naman-gururani.github.io/" />
+    <meta http-equiv="refresh" content="0; url=/" />
+    <script>
+      // The résumé moved from /portfolio/ to the site root. Links that carried
+      // the game's flags (?fresh=1, ?cheat=1, ?word=…) meant the game: /play/.
+      var p = new URLSearchParams(location.search);
+      var game = ['fresh', 'cheat', 'word', 'duck', 'st'].some(function (f) { return p.has(f) });
+      location.replace(game ? '/play/' + location.search + location.hash : '/' + location.search + location.hash);
+    </script>
+  </head>
+  <body>
+    <p>The résumé moved to <a href="/">naman-gururani.github.io</a>, and the game to <a href="/play/">/play/</a>.</p>
+  </body>
+</html>

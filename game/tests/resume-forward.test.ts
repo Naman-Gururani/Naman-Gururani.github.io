@@ -1,6 +1,6 @@
-// /portfolio/ used to be the game, so links in the wild still carry its flags
+// The site root used to be a homepage and /portfolio/ the game, so links in the wild still carry the game’s flags
 // (`?fresh=1`, `?cheat=1`, `?word=kafka`…). Those must land in the game at
-// /portfolio/play/ with the query and hash intact; a plain visit — or one with
+// /play/ with the query and hash intact; a plain visit — or one with
 // unrelated parameters such as a CV tracking tag — must stay on the résumé.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -8,10 +8,10 @@ import { describe, expect, it } from 'vitest'
 import { GAME_FLAGS, gameForward } from '../src/resume/forward'
 
 const CASES: [string, string, string | null][] = [
-  ['?fresh=1&cheat=1', '#top', '/portfolio/play/?fresh=1&cheat=1#top'],
-  ['?word=kafka', '', '/portfolio/play/?word=kafka'],
-  ['?duck=gold', '', '/portfolio/play/?duck=gold'],
-  ['?st', '', '/portfolio/play/?st'],
+  ['?fresh=1&cheat=1', '#top', '/play/?fresh=1&cheat=1#top'],
+  ['?word=kafka', '', '/play/?word=kafka'],
+  ['?duck=gold', '', '/play/?duck=gold'],
+  ['?st', '', '/play/?st'],
   ['', '', null],
   ['', '#experience', null],
   ['?utm_source=cv', '', null],

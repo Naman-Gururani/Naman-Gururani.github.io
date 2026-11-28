@@ -1,11 +1,12 @@
 import { defineConfig } from 'vite'
 import { resumePlugin } from './vite-plugin-resume'
 
-// Served from https://naman-gururani.github.io/portfolio/
-//   /portfolio/       — the résumé (index.html)
-//   /portfolio/play/  — the game (play/index.html)
+// Served from the site root, https://naman-gururani.github.io/, built into the
+// same Pages artifact as the blog (the repo root's build runs Astro, then this):
+//   /       — the résumé (index.html)
+//   /play/  — the game (play/index.html)
 export default defineConfig({
-  base: '/portfolio/',
+  base: '/',
   plugins: [resumePlugin()],
   build: {
     target: 'es2020',

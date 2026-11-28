@@ -1,4 +1,4 @@
-// Renders the résumé into index.html at build (and dev) time, so /portfolio/ is
+// Renders the résumé into index.html at build (and dev) time, so the site root is
 // a complete static page: readable with JavaScript off, by crawlers and by ATS
 // parsers. The game's entry (play/index.html) is left alone.
 import type { Plugin } from 'vite'

@@ -7,10 +7,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && npm --prefix game run build -- --outDir ../dist",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --test tests/**/*.test.mjs"
+    "test": "node --test tests/**/*.test.mjs && npm --prefix game test",
+    "dev:resume": "npm --prefix game run dev"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

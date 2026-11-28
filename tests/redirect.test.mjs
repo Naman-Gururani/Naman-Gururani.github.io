@@ -20,11 +20,26 @@ test('the redirect keeps the query and the hash', () => {
   assert.match(html, /location\.hash/)
 })
 
-test('old /lineage/ links land on the game at /portfolio/play/', () => {
-  // /portfolio/ is the résumé now; the game the old links meant is one level down.
-  assert.match(html, /location\.replace\('\/portfolio\/play\/' \+ location\.search \+ location\.hash\)/)
-  assert.match(html, /http-equiv="refresh" content="0; url=\/portfolio\/play\/"/)
-  assert.match(html, /rel="canonical" href="https:\/\/naman-gururani\.github\.io\/portfolio\/play\/"/)
+test('old /lineage/ links land on the game at /play/', () => {
+  // The résumé is the site root now (v7); the game the old links meant is /play/.
+  assert.match(html, /location\.replace\('\/play\/' \+ location\.search \+ location\.hash\)/)
+  assert.match(html, /http-equiv="refresh" content="0; url=\/play\/"/)
+  assert.match(html, /rel="canonical" href="https:\/\/naman-gururani\.github\.io\/play\/"/)
+})
+
+test('old /portfolio/ links keep working: the résumé is at /, the game at /play/', () => {
+  // The portfolio repo's own Pages serves these paths while it exists; these
+  // copies take over if that repo's Pages is ever switched off.
+  const resume = readFileSync(new URL('../public/portfolio/index.html', import.meta.url), 'utf8')
+  const play = readFileSync(new URL('../public/portfolio/play/index.html', import.meta.url), 'utf8')
+  assert.match(resume, /\['fresh', 'cheat', 'word', 'duck', 'st'\]/)
+  assert.match(resume, /'\/play\/' \+ location\.search \+ location\.hash/)
+  assert.match(resume, /'\/' \+ location\.search \+ location\.hash/)
+  assert.match(play, /location\.replace\('\/play\/' \+ location\.search \+ location\.hash\)/)
+})
+
+test('the site root belongs to the résumé, not to an Astro page', () => {
+  assert.equal(astroFiles().some((f) => /pages[\\/]index\.astro$/.test(f)), false)
 })
 
 test('no page still links to /lineage/', () => {

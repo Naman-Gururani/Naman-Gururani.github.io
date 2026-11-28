@@ -5,7 +5,7 @@
     <script data-forward>
       var p = new URLSearchParams(location.search);
       if (['fresh', 'cheat', 'word', 'duck', 'st'].some(function (f) { return p.has(f) }))
-        location.replace('/portfolio/play/' + location.search + location.hash);
+        location.replace('/play/' + location.search + location.hash);
     </script>
     <script>
       document.documentElement.classList.add('js');

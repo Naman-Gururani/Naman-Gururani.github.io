@@ -1,6 +1,6 @@
 /* ============================================================
    THE RÉSUMÉ RECORD — every fact about Naman, in full detail.
-   The résumé page at /portfolio/ is rendered from this file at build
+   The résumé (the site root, naman-gururani.github.io) is rendered from this file at build
    time, and the game's cards (content.ts) take their shared facts
    from it, so the two can never disagree.
 
@@ -73,7 +73,7 @@ export const PERSON = {
     'I’m a software engineer from Haldwani, and I love writing code. Mostly I love the bit before it works, when a problem is still a mess and I get to figure it out.',
     'My day job is at Barclays. I work on the backend that tracks payments in real time.',
     `The rest of the time I build my own things. Back home there’s always a guy who knows a guy, so I built [Enlacey](${PLAY_STORE}), an app that finds you that guy. It’s live on Google Play.`,
-    'I also turned this résumé into a little [pixel-art game](/portfolio/play/), for anyone who’d rather play than read.',
+    'I also turned this résumé into a little [pixel-art game](/play/), for anyone who’d rather play than read.',
   ],
   connect: 'If you’re building something of your own, or want to, I’d love to hear about it. I’m also open to new opportunities, so if you have one, email me.',
   openTo: ['backend', 'data', 'full-stack'],
@@ -239,8 +239,8 @@ export const PROJECTS: Project[] = [
     points: ['About 1,200 automated tests, in strict TypeScript.', 'Works on phones, with a guided walk to every attraction.'],
     stack: ['TypeScript', 'Phaser 3', 'Vite', 'Vitest'],
     links: [
-      { label: 'Play it', href: '/portfolio/play/' },
-      { label: 'Source', href: 'https://github.com/Naman-Gururani/portfolio' },
+      { label: 'Play it', href: '/play/' },
+      { label: 'Source', href: 'https://github.com/Naman-Gururani/Naman-Gururani.github.io/tree/main/game' },
     ],
     size: 'md',
   },

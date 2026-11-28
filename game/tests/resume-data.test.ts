@@ -51,7 +51,7 @@ describe('the résumé record', () => {
   it('links only over https or mailto', () => {
     const all = [...hrefs(R), R.PERSON.github, R.PERSON.linkedin, R.PERSON.site, R.PERSON.blog]
     expect(all.length).toBeGreaterThan(8)
-    for (const h of all) expect(h).toMatch(/^(https:\/\/|mailto:|\/portfolio\/|#)/)
+    for (const h of all) expect(h).toMatch(/^(https:\/\/|mailto:|\/play\/|#)/)
   })
 
   it('never mentions applications, tests or target schools', () => {

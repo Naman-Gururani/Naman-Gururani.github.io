@@ -32,8 +32,8 @@ describe('renderResume', () => {
   })
 
   it('links to the game from the top ribbon and the ticket', () => {
-    expect(doc.querySelector('a.ribbon')?.getAttribute('href')).toBe('/portfolio/play/')
-    expect(doc.querySelector('a.ticket')?.getAttribute('href')).toBe('/portfolio/play/')
+    expect(doc.querySelector('a.ribbon')?.getAttribute('href')).toBe('/play/')
+    expect(doc.querySelector('a.ticket')?.getAttribute('href')).toBe('/play/')
   })
 
   it('has the controls the script wires up', () => {
@@ -70,9 +70,9 @@ describe('renderHead', () => {
   })
 
   it('carries a canonical URL and link-preview tags', () => {
-    expect(doc.querySelector('link[rel=canonical]')?.getAttribute('href')).toBe('https://naman-gururani.github.io/portfolio/')
+    expect(doc.querySelector('link[rel=canonical]')?.getAttribute('href')).toBe('https://naman-gururani.github.io/')
     const og = (p: string) => doc.querySelector(`meta[property="${p}"]`)?.getAttribute('content')
-    expect(og('og:image')).toBe('https://naman-gururani.github.io/portfolio/og.jpg')
+    expect(og('og:image')).toBe('https://naman-gururani.github.io/og.jpg')
     expect(og('og:title')).toContain(PERSON.name)
     expect(doc.querySelector('meta[name="twitter:card"]')?.getAttribute('content')).toBe('summary_large_image')
     expect(doc.querySelector('meta[name=description]')?.getAttribute('content')?.length).toBeGreaterThan(60)

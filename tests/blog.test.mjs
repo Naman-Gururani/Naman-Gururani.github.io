@@ -14,8 +14,8 @@ test('a post is shared as an article, with its date', () => {
 })
 
 test('every post ends with the author and the way to the résumé', () => {
-  assert.match(post, /Data and Backend Engineer · payments and streaming/)
-  assert.match(post, /href="\/portfolio\/"/)
+  assert.match(post, /Data &amp; Backend Engineer · payments and streaming/)
+  assert.match(post, /href="\/">Résumé</)
   assert.match(post, /href="https:\/\/github\.com\/Naman-Gururani"/)
 })
 

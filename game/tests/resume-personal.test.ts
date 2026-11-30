@@ -95,7 +95,8 @@ describe('projects and the blog', () => {
     expect(text('#blog h2')).toBe('Blog')
     const tiles = doc.querySelectorAll('#blog .blog-tile')
     expect(tiles.length).toBe(R.POSTS.length)
-    for (const t of tiles) expect(t.querySelector('a[href^="https://"]')).not.toBeNull()
+    // same site since v8: a path, and the same tab
+    for (const t of tiles) expect(t.querySelector('a[href^="/blog/"]:not([target])')).not.toBeNull()
   })
 })
 

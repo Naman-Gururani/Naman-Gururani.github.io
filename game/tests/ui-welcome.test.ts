@@ -49,6 +49,7 @@ import { sfx } from '../src/audio/sfx'
 import { events } from '../src/core/events'
 import { defaultSave, loadSave, writeSave, type Save } from '../src/core/save'
 import { PROFILE } from '../src/data/content'
+import { PERSON } from '../src/data/resume'
 import { closeAllModals } from '../src/ui/modal'
 import { initPanels } from '../src/ui/panels'
 import { closeReader, initReader, isReaderOpen } from '../src/ui/reader'
@@ -125,7 +126,12 @@ describe('welcome card', () => {
 
   it('shows the pitch, the how-to rows and the reader footer, verbatim', () => {
     show(false)
-    expect(txt('.welcome-pitch')).toBe('I build real-time systems that move money — this fair is my résumé. Bo has your ticket.')
+    // v8: the résumé's own headline. Naman's v6.1 note ("I am not just a data
+    // engineer… fix this everywhere") reached the résumé but not this card.
+    expect(txt('.welcome-pitch')).toBe(
+      'I like solving problems, and I like building things people use. This fair is my résumé, and Bo has your ticket.',
+    )
+    expect(PROFILE.headline).toBe(PERSON.headline.join(' '))
     expect(rows()).toEqual(['Move — WASD / arrows', 'Run — automatic (Shift to stroll)', 'Jump — Space', 'Interact — E'])
     expect(txt('.welcome-foot')).toBe('Prefer plain text? Reader Mode has everything.')
   })

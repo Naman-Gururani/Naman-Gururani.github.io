@@ -70,6 +70,7 @@ describe('the résumé record', () => {
       githubHandle: PERSON.githubHandle,
       linkedin: PERSON.linkedin,
       linkedinHandle: PERSON.linkedinHandle,
+      headline: PERSON.headline.join(' '),
     })
   })
 

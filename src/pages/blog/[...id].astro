@@ -1,107 +1,143 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-
-type Post = CollectionEntry<'blog'>;
+import { fmtDate, isoDate, publishedPosts, readingMinutes, type Post } from '../../lib/posts';
+// The author card says what the résumé says, from the same record.
+import { CARD, PERSON } from '../../../game/src/data/resume';
 
 export async function getStaticPaths() {
-  // Oldest first, so "previous" is the post written before this one.
-  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-    (a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf(),
-  );
+  const posts = await publishedPosts(); // newest first
   return posts.map((post, i) => ({
     params: { id: post.id },
-    props: { post, prev: posts[i - 1], next: posts[i + 1] },
+    props: { post, older: posts[i + 1], newer: posts[i - 1] },
   }));
 }
 
 interface Props {
   post: Post;
-  prev?: Post;
-  next?: Post;
+  older?: Post;
+  newer?: Post;
 }
-const { post, prev, next } = Astro.props;
+const { post, older, newer } = Astro.props;
 const { Content, headings } = await render(post);
 
 // A contents list only earns its space on a post long enough to need one.
 const sections = headings.filter((h) => h.depth === 2);
 const showToc = sections.length >= 3;
-
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-
-const wordCount = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
-const readingMins = Math.max(1, Math.round(wordCount / 200));
 ---
 
 <Base
-  title={`${post.data.title} — Naman's World`}
+  title={`${post.data.title} — Naman Gururani`}
   description={post.data.description}
   current="blog"
   ogType="article"
   publishedTime={post.data.pubDate}
   modifiedTime={post.data.updatedDate}
 >
-  <article class="post">
-    <header>
-      <p class="label">field note</p>
-      <h1>{post.data.title}</h1>
-      <p class="meta">
-        <time datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate)}</time>
-        <span aria-hidden="true">·</span>
-        <span>{readingMins} min read</span>
-        {post.data.updatedDate && (
-          <span>
-            · updated <time datetime={post.data.updatedDate.toISOString()}>{fmt(post.data.updatedDate)}</time>
-          </span>
-        )}
-        {post.data.tags.map((t) => <span class="tagchip">{t}</span>)}
-      </p>
+  <article class="entry">
+    <header class="entry-head">
+      <p class="eyebrow"><a href="/blog/">the blog</a></p>
+      <h1 class="entry-title">{post.data.title}</h1>
+      <p class="entry-dek">{post.data.description}</p>
+      <div class="entry-meta">
+        <p class="label">
+          <time datetime={isoDate(post.data.pubDate)}>{fmtDate(post.data.pubDate, 'long')}</time>
+          <span aria-hidden="true"> · </span>{readingMinutes(post)} min read
+          {post.data.updatedDate && (
+            <>
+              <span aria-hidden="true"> · </span>updated <time datetime={isoDate(post.data.updatedDate)}>{fmtDate(post.data.updatedDate, 'long')}</time>
+            </>
+          )}
+        </p>
+        <ul class="chips" aria-label="Tags">
+          {post.data.tags.map((t) => <li class="chip sm">{t}</li>)}
+        </ul>
+      </div>
     </header>
 
-    {showToc && (
-      <nav class="toc" aria-labelledby="toc-head">
-        <p class="label" id="toc-head">on this page</p>
-        <ol>
-          {sections.map((h) => (
-            <li><a href={`#${h.slug}`}>{h.text}</a></li>
-          ))}
-        </ol>
-      </nav>
-    )}
-
-    <div class="prose">
-      <Content />
+    <div class:list={['entry-body', { 'has-toc': showToc }]}>
+      {showToc && (
+        <nav class="toc glass" aria-labelledby="toc-head" data-toc>
+          <p class="label" id="toc-head">On this page</p>
+          <ol>
+            {sections.map((h) => (
+              <li><a href={`#${h.slug}`}>{h.text}</a></li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <div class="entry-sheet glass">
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
     </div>
 
-    <aside class="author-card" aria-label="About the author">
-      <p class="label">the author</p>
-      <p class="author-name">Naman Gururani</p>
-      <p class="author-role">Data &amp; Backend Engineer · payments and streaming</p>
-      <ul class="author-links">
-        <li><a href="/">Résumé</a></li>
-        <li><a href="https://github.com/Naman-Gururani">GitHub</a></li>
-        <li><a href="/blog/">Blog</a></li>
-      </ul>
+    <aside class="author glass" aria-labelledby="author-name">
+      <p class="label">Written by</p>
+      <div class="author-who">
+        <span class="mark" aria-hidden="true">NG</span>
+        <div>
+          <p class="author-name" id="author-name">{PERSON.name}</p>
+          <p class="author-role">
+            {PERSON.title} at {PERSON.employer} · building <a href={CARD.building.href} target="_blank" rel="noopener">{CARD.building.label}</a>
+          </p>
+        </div>
+      </div>
+      <p class="author-note">{PERSON.connect}</p>
+      <p class="author-links">
+        <a class="action primary" href="/">Résumé</a>
+        <a class="action" href={`mailto:${PERSON.email}`}>Email</a>
+        <a class="action" href={PERSON.github} target="_blank" rel="noopener">GitHub</a>
+        <a class="action" href={PERSON.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      </p>
     </aside>
 
-    {(prev || next) && (
-      <nav class="post-nav" aria-label="More field notes">
-        {prev && (
-          <a class="card post-step prev" href={`/blog/${prev.id}/`} rel="prev">
-            <span class="label">← previous</span>
-            <span class="step-title">{prev.data.title}</span>
+    {(older || newer) && (
+      <nav class="entry-nav" aria-label="More posts">
+        {older && (
+          <a class="entry-step glass older" href={`/blog/${older.id}/`} rel="prev">
+            <span class="label">← Older</span>
+            <span class="entry-step-t">{older.data.title}</span>
           </a>
         )}
-        {next && (
-          <a class="card post-step next" href={`/blog/${next.id}/`} rel="next">
-            <span class="label">next →</span>
-            <span class="step-title">{next.data.title}</span>
+        {newer && (
+          <a class="entry-step glass newer" href={`/blog/${newer.id}/`} rel="next">
+            <span class="label">Newer →</span>
+            <span class="entry-step-t">{newer.data.title}</span>
           </a>
         )}
       </nav>
     )}
 
-    <a class="backlink" href="/blog/">← Back to the Library</a>
+    <p class="entry-back"><a href="/blog/">← All posts</a></p>
   </article>
+
+  <script>
+    // The contents list marks the section being read, with the résumé's spy.
+    import { activeSection } from '../../../game/src/resume/spy';
+
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a[href^="#"]')];
+    const heads = links
+      .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+      .filter((el): el is HTMLElement => !!el);
+    if (heads.length) {
+      let current = '';
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const tops = heads.map((el) => ({ id: el.id, top: el.getBoundingClientRect().top + scrollY }));
+        const id = activeSection(tops, scrollY + innerHeight * 0.3);
+        if (id === current) return;
+        current = id;
+        for (const a of links) {
+          if (decodeURIComponent(a.hash.slice(1)) === id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        }
+      };
+      addEventListener('scroll', () => (frame ||= requestAnimationFrame(update)), { passive: true });
+      addEventListener('resize', () => (frame ||= requestAnimationFrame(update)));
+      update();
+    }
+  </script>
 </Base>

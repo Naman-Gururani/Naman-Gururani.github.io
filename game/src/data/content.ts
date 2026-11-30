@@ -24,6 +24,8 @@ export const PROFILE: {
   githubHandle: string
   linkedin: string
   linkedinHandle: string
+  /** The résumé's headline as one line: who he is, not his job title. */
+  headline: string
 } = {
   name: PERSON.name,
   role: PERSON.title,
@@ -34,6 +36,7 @@ export const PROFILE: {
   githubHandle: PERSON.githubHandle,
   linkedin: PERSON.linkedin,
   linkedinHandle: PERSON.linkedinHandle,
+  headline: PERSON.headline.join(' '),
 }
 
 /* ---------------- dates, as the cards print them ---------------- */

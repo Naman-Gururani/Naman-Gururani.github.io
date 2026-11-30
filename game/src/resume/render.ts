@@ -38,7 +38,13 @@ export function fmtDate(d: string): string {
 const time = (d: string) => `<time datetime="${esc(d)}">${esc(fmtDate(d))}</time>`
 
 const isExternal = (href: string) => /^https?:\/\//.test(href)
-const attrs = (href: string) => `href="${esc(href)}"${isExternal(href) ? ' target="_blank" rel="noopener"' : ''}`
+/** The record keeps full URLs (the game and the structured data need them), but
+ *  the blog is this site too: on the page its links become paths, in the same tab. */
+const local = (href: string) => (href.startsWith(SITE) ? `/${href.slice(SITE.length)}` : href)
+const attrs = (url: string) => {
+  const href = local(url)
+  return `href="${esc(href)}"${isExternal(href) ? ' target="_blank" rel="noopener"' : ''}`
+}
 const link = (href: string, label: string, cls = '') => `<a${cls ? ` class="${cls}"` : ''} ${attrs(href)}>${esc(label)}</a>`
 
 /** Escape a line of copy, then turn its [label](href) tokens into links. */
@@ -287,7 +293,7 @@ function contact(): string {
 
 function footer(): string {
   return `<footer class="foot">
-<p>© 2026 ${esc(PERSON.name)} · Updated ${esc(UPDATED)} · Built with Vite, no framework.</p>
+<p>© 2026 ${esc(PERSON.name)} · Updated ${esc(fmtDate(UPDATED.slice(0, 7)))} · Built with Vite, no framework.</p>
 <p><a href="${GAME}">Play the game</a> · ${link(PERSON.blog, 'Blog')}</p>
 </footer>`
 }
@@ -349,7 +355,7 @@ export function renderHead(): string {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     url: SITE,
-    dateModified: '2026-11-16',
+    dateModified: UPDATED,
     mainEntity: {
       '@type': 'Person',
       name: PERSON.name,

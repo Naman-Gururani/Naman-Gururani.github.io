@@ -439,4 +439,6 @@ export const POSTS: Post[] = [
   },
 ]
 
-export const UPDATED = 'Nov 2026'
+/** The day the résumé's content last changed (v7.1). The footer shows the
+ *  month; the structured data carries the day. */
+export const UPDATED = '2026-11-29'

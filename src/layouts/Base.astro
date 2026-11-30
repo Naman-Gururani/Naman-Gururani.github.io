@@ -1,43 +1,80 @@
 ---
-import '@fontsource/geist-sans/400.css';
+// One look for the whole site. The blog wears the résumé's own stylesheet
+// (its tokens, glass, silk scene, bar and footer) and its chrome script (the
+// skin toggle and the glass sheen), and blog.css adds only what reading
+// needs. Change the résumé's design and the blog follows.
 import '@fontsource/geist-sans/600.css';
 import '@fontsource/geist-sans/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
 import '@fontsource/jetbrains-mono/500.css';
-import '../styles/global.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '../../game/src/resume/resume.css';
+import '../styles/blog.css';
+import { silk } from '../../game/src/resume/render';
 
 interface Props {
   title: string;
   description: string;
-  current?: 'home' | 'blog';
+  /** Marks the bar's Blog link as the page the reader is on. */
+  current?: 'blog';
   /** 'article' for a blog post; every other page is a 'website'. */
   ogType?: 'website' | 'article';
   /** A post's dates, emitted as article:published_time / modified_time. */
   publishedTime?: Date;
   modifiedTime?: Date;
+  /** Keeps the page out of search engines (the 404). */
+  noindex?: boolean;
 }
-const { title, description, current, ogType = 'website', publishedTime, modifiedTime } = Astro.props;
+const { title, description, current, ogType = 'website', publishedTime, modifiedTime, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// the site's share card (the résumé's), until posts get pictures of their own
+const image = new URL('/og.jpg', Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      // Before first paint, so the skin never flashes: the résumé's key, and
+      // its default, dark. The blog used to keep a skin of its own under
+      // `theme` (black/white, day/night before that); an old choice carries
+      // over once, unless the reader has already picked one on the résumé.
+      document.documentElement.classList.add('js');
+      try {
+        var skin = localStorage.getItem('pf.theme');
+        var old = localStorage.getItem('theme');
+        if (old !== null) {
+          if (skin === null) {
+            skin = old === 'white' || old === 'day' ? 'light' : 'dark';
+            localStorage.setItem('pf.theme', skin);
+          }
+          localStorage.removeItem('theme');
+        }
+        if (skin === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b0b0c" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Naman Gururani" />
-    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title="Naman's World — Blog" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Naman Gururani’s blog" href="/rss.xml" />
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="Naman's World" />
+    <meta property="og:site_name" content="Naman Gururani" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Naman Gururani, Data &amp; Backend Engineer" />
     {ogType === 'article' && <meta property="article:author" content="Naman Gururani" />}
     {ogType === 'article' && publishedTime && (
       <meta property="article:published_time" content={publishedTime.toISOString()} />
@@ -45,72 +82,43 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {ogType === 'article' && modifiedTime && (
       <meta property="article:modified_time" content={modifiedTime.toISOString()} />
     )}
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <script is:inline>
-      // Set before first paint to avoid a flash. The old site stored
-      // day/night; those values still arrive from returning visitors, so they
-      // are migrated in place rather than ignored.
-      try {
-        const raw = localStorage.getItem('theme');
-        const t = raw === 'day' ? 'white' : raw === 'night' ? 'black' : raw;
-        if (t === 'white' || t === 'black') {
-          document.documentElement.dataset.theme = t;
-          if (t !== raw) localStorage.setItem('theme', t);
-        }
-      } catch {}
-    </script>
+    <meta name="twitter:image" content={image} />
   </head>
   <body>
-    <header class="site">
-      <div class="wrap bar">
-        <a class="brand" href="/">NAMAN&nbsp;GURURANI</a>
-        <nav class="top" aria-label="Site">
-          <a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>Blog</a>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="scene" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="dots"></div><Fragment set:html={silk()} /></div>
+
+    <header class="bar-wrap">
+      <nav class="bar" aria-label="Site">
+        <a class="mark" href="/" aria-label="Naman Gururani, résumé"><span aria-hidden="true">NG</span></a>
+        <div class="bar-links">
           <a href="/">Résumé</a>
+          <a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>Blog</a>
           <a href="/play/">Play</a>
-          <a href="https://github.com/naman-gururani">GitHub</a>
-          <button id="theme-toggle" type="button" aria-label="Toggle black/white skin" title="Black / white">◧</button>
-        </nav>
-      </div>
+          <a href="https://github.com/Naman-Gururani" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="bar-tools">
+          <button type="button" class="tool js-only" data-theme-toggle aria-label="Switch to the light skin"><span aria-hidden="true">◐</span></button>
+        </div>
+      </nav>
     </header>
 
-    <main>
-      <div class="wrap">
-        <slot />
-      </div>
+    <main id="main" class="blog">
+      <slot />
     </main>
 
-    <footer class="site">
-      <div class="wrap">
-        <span>© 2026 Naman Gururani</span>
-        <a href="/rss.xml">RSS</a>
-        <a href="mailto:gururaninaman@gmail.com">Email</a>
-        <span class="made">Built with Astro</span>
-      </div>
+    <footer class="foot">
+      <p>© 2026 Naman Gururani · Built with Astro</p>
+      <p><a href="/">Résumé</a> · <a href="/play/">Play the game</a> · <a href="/rss.xml">RSS</a> · <a href="mailto:gururaninaman@gmail.com">Email</a></p>
     </footer>
 
-    <script is:inline>
-      (() => {
-        const btn = document.getElementById('theme-toggle');
-        if (!btn) return;
-        const effective = () => {
-          const forced = document.documentElement.dataset.theme;
-          if (forced === 'white' || forced === 'black') return forced;
-          return matchMedia('(prefers-color-scheme: light)').matches ? 'white' : 'black';
-        };
-        // A toggle has to show which skin is on: filled-left for black,
-        // filled-right for white.
-        const paint = () => { btn.textContent = effective() === 'black' ? '◧' : '◨'; };
-        btn.addEventListener('click', () => {
-          const next = effective() === 'black' ? 'white' : 'black';
-          document.documentElement.dataset.theme = next;
-          try { localStorage.setItem('theme', next); } catch {}
-          paint();
-        });
-        paint();
-      })();
+    <script>
+      import { wireSheen, wireTheme } from '../../game/src/resume/chrome';
+      wireTheme();
+      wireSheen();
     </script>
   </body>
 </html>

@@ -1,36 +1,57 @@
 ---
-import { getCollection } from 'astro:content';
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { fmtDate, isoDate, publishedPosts, readingMinutes } from '../../lib/posts';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const posts = await publishedPosts();
+// The newest post gets the wide tile, with its sections listed beside it.
+const latestSections = posts[0]
+  ? (await render(posts[0])).headings.filter((h) => h.depth === 2).slice(0, 6)
+  : [];
 ---
 
 <Base
-  title="The Library — Naman's World"
-  description="Naman Gururani's blog: streaming data, exactly-once pipelines, marketplaces, and building things end to end."
+  title="Blog — Naman Gururani"
+  description="Naman Gururani's blog: long write-ups of things he has built, how they work, and why they are built that way."
   current="blog"
 >
-  <p class="label">the library</p>
-  <h1 class="pixel" style="font-size: clamp(1.5rem, 6vw, 2.5rem); margin: 0.6rem 0 0.4rem;">FIELD NOTES</h1>
-  <p class="ui" style="max-width: 52ch; color: var(--muted); margin-top: 0.4rem;">
-    Longer writing about the systems I build — data pipelines by day, marketplaces and worlds by night.
-    Subscribe via <a href="/rss.xml">RSS</a>.
-  </p>
+  <header class="blog-hero">
+    <p class="eyebrow">the blog</p>
+    <h1 class="headline">Things I’ve built, <span class="holo-word">and how they work.</span></h1>
+    <p class="blog-lede">
+      Mostly backend work: databases, search, concurrency. And one about turning my résumé into a game.
+    </p>
+    <p class="label blog-count">{posts.length} posts · <a href="/rss.xml">RSS feed</a></p>
+  </header>
 
-  <ul class="posts">
-    {posts.map((post) => (
-      <li class="post-card">
-        <a class="title" href={`/blog/${post.id}/`}>{post.data.title}</a>
-        <p class="meta">
-          {fmt(post.data.pubDate)}
-          {post.data.tags.map((t) => <span class="tagchip">{t}</span>)}
-        </p>
-        <p class="desc">{post.data.description}</p>
-      </li>
-    ))}
-  </ul>
+  <section class="blog-list" aria-label="All posts">
+    <div class="blog-grid">
+      {posts.map((post, i) => (
+        <article class:list={['blog-tile', 'glass', { 'is-latest': i === 0 }]}>
+          <div class="tile-main">
+            <p class="blog-meta">
+              {i === 0 && <span class="latest">Latest</span>}
+              <time datetime={isoDate(post.data.pubDate)}>{fmtDate(post.data.pubDate)}</time>
+              <span aria-hidden="true"> · </span>
+              {readingMinutes(post)} min read
+            </p>
+            <h2><a class="blog-title" href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+            <p class="blog-desc">{post.data.description}</p>
+            <ul class="chips" aria-label="Tags">
+              {post.data.tags.map((t) => <li class="chip sm">{t}</li>)}
+            </ul>
+            <p class="blog-go" aria-hidden="true">Read →</p>
+          </div>
+          {i === 0 && latestSections.length > 0 && (
+            <div class="latest-in">
+              <p class="label">In this post</p>
+              <ol>
+                {latestSections.map((h) => <li>{h.text}</li>)}
+              </ol>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
 </Base>

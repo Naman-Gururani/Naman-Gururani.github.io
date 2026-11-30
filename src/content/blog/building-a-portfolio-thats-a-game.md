@@ -2,7 +2,7 @@
 title: "Building a portfolio you can walk around"
 description: "Why my portfolio is a pixel-art open world built with Phaser — and what one palette, a day/night cycle, and a Skip button taught me about shipping."
 pubDate: 2026-09-01
-updatedDate: 2026-11-16
+updatedDate: 2026-12-01
 tags: ["phaser", "typescript", "design"]
 ---
 
@@ -12,7 +12,7 @@ Most engineer portfolios are a hero section, three project cards, and a contact 
 
 This post is about the three decisions that mattered.
 
-*The island has since become a fairground and lives at [/play/](/play/), with a plain résumé at [/](/).*
+*Since I wrote this, the island has become a fairground. You can [play it here](/play/), and my résumé is now the [home page](/).*
 
 ## One palette to rule everything
 
@@ -20,7 +20,7 @@ Every sprite and tile on the island is drawn procedurally from a single named pa
 
 That constraint did more for the game's look than any artistic skill I have. When every building, tree, and villager pulls from the same forty-odd colours, the world can't help but feel coherent. It also made iteration absurdly fast: change `waterDeep` once and every wave, shallow, and reflection on the island updates.
 
-If you're an engineer who "can't do design," this is the cheat code: don't pick colours per element. Pick a palette, name the entries by what they mean, and force everything through it. (The blog you're reading inherits the same palette — cream and ink by day, the island's night colours after dark. Try the skin toggle in the corner.)
+If you're an engineer who "can't do design," this is the cheat code: don't pick colours per element. Pick a palette, name the entries by what they mean, and force everything through it. (For a while this blog wore the same palette too: cream and ink by day, the island's night colours after dark.)
 
 ## The Skip button is the most important feature
 
@@ -36,8 +36,8 @@ The first version had grand plans — mini-games per building, an inventory, dia
 
 The pattern I keep relearning: the version that exists beats the version that's impressive. I build data pipelines at work, where the same rule applies with worse consequences — but it took a hobby game to make it feel obvious.
 
-## What's next here
+## What came next
 
-This blog is the island's Library. The next few field notes get more technical: one on **exactly-once event correlation across many Kafka topics with Redis** (the pattern behind a payment-correlation service I've built), and one on **Hinglish semantic search** — making a marketplace understand "*bijli wala chahiye*" — from [Enlacey](https://enlacey.com), the services app I'm building for my hometown.
+The posts after this one get more technical, and both come from [Enlacey](https://enlacey.com), the services app I'm building for my hometown. [Searching in Hinglish](/blog/searching-in-hinglish/) is about making it understand "*bijli wala chahiye*". [Exactly one provider gets the job](/blog/exactly-one-provider-gets-the-job/) is about making sure that when a job goes out to ten providers at once, exactly one of them ends up with it.
 
-If any of that is your kind of thing, there's an [RSS feed](/rss.xml). And if you'd rather just poke the island — [it's right here](/play/).
+If that's your kind of thing, there's an [RSS feed](/rss.xml). And if you'd rather just look around the fairground, [it's right here](/play/).

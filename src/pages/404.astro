@@ -2,15 +2,15 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="404 — Naman's World" description="This page doesn't exist.">
-  <section class="hero" style="text-align:center; padding: clamp(3rem, 10vw, 6rem) 0; border-bottom: 0;">
-    <h1 class="pixel" style="font-size: clamp(1.5rem, 6vw, 2.5rem); margin: 0 0 1rem; max-width: none;">ERR // 404</h1>
-    <p class="ui" style="color: var(--muted); margin: 0 auto 2.25rem; max-width: 32ch;">
-      This page doesn't exist.
+<Base title="Page not found — Naman Gururani" description="This page doesn't exist." noindex>
+  <section class="lost glass" aria-labelledby="lost-h">
+    <p class="lost-code holo-word" aria-hidden="true">404</p>
+    <h1 id="lost-h">This page doesn’t exist.</h1>
+    <p class="lost-text">The link may be old, or mistyped. These are all still here:</p>
+    <p class="lost-links">
+      <a class="action primary" href="/">Résumé</a>
+      <a class="action" href="/blog/">Blog</a>
+      <a class="action" href="/play/">Play the game</a>
     </p>
-    <div class="cta-row" style="justify-content:center;">
-      <a class="btn primary" href="/">Résumé</a>
-      <a class="btn" href="/play/">Play the game</a>
-    </div>
   </section>
 </Base>

@@ -1,12 +1,12 @@
-# HANDOFF — Naman's World Fair (v4 + v5 guidance layer)
+# HANDOFF — naman-gururani.github.io: the résumé, the blog, and Naman's World Fair
 
-> **The living state document.** `/getcontext` reads this first in a new session; `/checkpoint` and `/handoff` keep it current. If this file and reality disagree, trust `git status` + the test suite, then fix this file.
+> **The living state document.** `/getcontext` reads this first in a new session; `/checkpoint` and `/handoff` keep it current. If this file and reality disagree, trust `git status` and the test suites, then fix this file.
 
-- **Status (2026-09-25):** ✅ **Everything is published and live, and nothing is in flight in this repo.** The game — the v4 fair plus the v5 guidance layer — is at **[naman-gururani.github.io/portfolio](https://naman-gururani.github.io/portfolio/)**; old `/lineage/` links redirect there with their query string and hash intact. Its two sibling repositories are live too: the Printstream homepage and blog, and the rebuilt GitHub profile (see "Sibling repositories"). The one open item anywhere is **owner-only, on the profile**: its `METRICS_TOKEN` cannot see private repositories yet (backlog 1). Gates: vitest **73 files / 1182 tests / 0 skips** · `tsc --noEmit` clean · build green. **Uncommitted: eight documentation files from the 2026-09-25 handoff and nothing else** — listed exactly in checkpoint #10.
-- **Repo:** **`Naman-Gururani/portfolio`**, renamed from `lineage` on 2026-09-23 through the GitHub API; GitHub redirects the old git URL. The local folder is still `C:\AntiG\lineage`, and its `origin` is `https://github.com/Naman-Gururani/portfolio.git`. `C:\AntiG\lineage-ghpages` is an old secondary clone parked on a stale `gh-pages` checkout (`16b1add`); nothing uses it — deploys run `npx gh-pages -d dist` from this repo.
-- **Branch:** work on **`main`**, which equals `origin/main` at `aa9d618` (plus the uncommitted doc edits above). The live build is gh-pages **`6c23881`**, built from `1695bf2`; every commit since is docs-only, and a fresh build produces the identical app chunk (`index-CEClF1RS.js`), so no redeploy is owed. `v3/story-isle` (`9e23c5c`, v4) and `redesign/lineage-isle` (`63fc12d`, v2.5) remain, locally and on origin, as history. Standing rule: **never commit, push or deploy unless the user asks.**
-- **Dates:** v2 rebuilt 2026-08-30/31 · v2.5 HD Isle 2026-09-01 (deployed) · v3 Story Isle 2026-09-02 (committed as `a94c31f`) · v4 Naman's World Fair 2026-09-02/03 (live at `/lineage/` until 2026-09-23) · **v5 Guidance 2026-09-23 (live)**.
-- **Docs:** v5 spec `docs/superpowers/specs/2026-09-14-guide-printstream-profile-design.md` §A (game guidance) and §B1 (the path move) are what this repo implements — binding for this repo; §C/§D/§E belong to the other two repos. v5 plan `docs/superpowers/plans/2026-09-23-game-guidance.md`. v4 spec `docs/superpowers/specs/2026-09-02-fair-design.md` (binding for the fair itself; dated amendments at the foot) · v4 plan `docs/superpowers/plans/2026-09-02-fair.md` · v3/v2.5/v2 docs under `docs/superpowers/` for history. **Every decision taken on the user's behalf in v5**, across all three repositories, is recorded verbatim in `docs/superpowers/2026-09-23-rulings.md` — the v5 SDD workspaces were deleted after their rulings were copied there. The v4 ledger `.superpowers/sdd/2026-09-02-fair/progress.md` is gitignored history.
+- **Status (2026-12-01):** v8 is committed on `main` (`78470c8`) and waits for the owner's push. Since v7 (28 Nov) one repo serves the whole site: the **résumé** at [/](https://naman-gururani.github.io/), the **game** at [/play/](https://naman-gururani.github.io/play/), the **blog** at [/blog/](https://naman-gururani.github.io/blog/). v8 put the blog in the résumé's glass design, fixed the favicon collision between the two builds, renamed what still said "Naman's World" or "The Library", and gave `/play/` a share image. The newest checkpoint entry, at the foot, has the detail.
+- **Repo:** `Naman-Gururani/Naman-Gururani.github.io`, local `C:\AntiG\naman-gururani.github.io`. The game and the résumé live in `game/` (imported with `git subtree`, full history), which is why this file is `game/docs/HANDOFF.md`. The blog is Astro at the repo root (`src/`). The old repo `Naman-Gururani/portfolio` (`C:\AntiG\lineage`) now only serves a redirects bundle from its gh-pages, so old `/portfolio/…` links land on `/` or `/play/`.
+- **Build and deploy:** a push to `main` runs `.github/workflows/deploy.yml`: `npm ci` at the root and in `game/`, `npm test` (both suites), `npm run build` (`astro build`, then `vite build --outDir ../dist` in `game/`), then GitHub Pages. Claude cannot push from its sessions (the auto-mode classifier blocks it): hand the owner a `!` command, and never work around the block. Standing rule: **never commit, push or deploy unless the owner asks.**
+- **Gates (2026-12-01):** site `node --test` 20 tests · game vitest 80 files / 1,297 tests · build green.
+- **Docs:** the résumé's v6 spec `game/docs/superpowers/specs/2026-11-16-resume-site-design.md` and its plan; the game's v4/v5 specs, plans and rulings under `game/docs/superpowers/` (the sections below describe the game, and still hold). The single source of every résumé fact is `game/src/data/resume.ts`; the blog's author card and the game's cards import from it.
 
 ## TL;DR
 
@@ -122,7 +122,7 @@ docs/superpowers/2026-09-23-rulings.md       ✦every v5 ruling across the three
 26. **Files sent to the owner's device are capped at 30 MB.** The full-quality laptop walkthrough is 78 MB; its share copy was made with a two-pass H.264 encode at 1100 kbit/s (`-preset slow -tune animation`), which keeps the pixel art crisp at about 27 MB. Playwright's `recordVideo` also needs an explicit `size`, or it scales the video down to fit 800×800.
 27. **The profile repo commits to itself every day.** Three workflows push to `Naman-Gururani`'s `main` on a schedule — the blog feed at 03:00 and 15:00 UTC, the stats cards at 04:17 UTC, the snake at 04:37 UTC — so the local clone at `C:\AntiG\github-profile` is normally behind its remote. **Always `git pull` there before editing.** A rejected push means the remote moved; it is never a reason to force-push.
 
-## Verification gates (all green, measured 2026-09-25 on `main` `aa9d618`)
+## Verification gates (v5 history, measured 2026-09-25 on the old repo's `aa9d618`; today's gates are in the status block at the top)
 
 ```bash
 npx vitest run     # 73 files / 1182 tests / 0 skips
@@ -142,56 +142,42 @@ Browser-verified twice on a **v4 static build** (`npm run build && npx vite prev
 - **Feedback-round re-checks** (2026-09-03, `scratch/recheck2..6.cjs`, shots `v4-fb-*.png` / `v4-hud-*.png` / `v4-skills-card.png`): Next ▶ waits until pressed and five cards advance by Enter; duck float lands on POND at tile (11,27) facing up; mute 🔊→🔇 persisted; guestbook hiring line + Open-to row; Crew Drop YOU tag / named bots / permanent holes; Space after a HUD click no longer re-presses it; XP bar inside its card and no HUD-cluster overlap at 1280/1024/820/390; the Skills card renders sub · 3 paragraphs · chip groups.
 - **Orchestrator walk** (fresh save, `?cheat=1&word=kafka`) — `scratch/shots/v4-walk-00..33-*.png`, the spec §11 list end to end: title → arrival (no toast storm) → Bo → About (CGPA 9.63) → Wordle (kicker THE GATE, hints ×3, reveal) → ticket → turnstiles gone → avenue → coaster door → professor's first-visit greeting → **ride with the milestone cards (2020 / 2023 / IN PRODUCTION observed) → Career card** → journal → claw reveal (3 project cards in order) → forge reveal → tech-stack card (forged lines above the chip groups) → forge board → guestbook → Contact → finale banner *The Whole Fair* → map 5/8 with names and "?" pins → Résumé 8/8 with distinct project labels → Chalk Flight / Arcade (kickers PRIZE ROW / GAME ROW, Skip buttons) → Reader Mode clean → 390×844 mobile.
 
+## The site around the game (v6–v8)
+
+- **Résumé (`/`):** `game/index.html` plus `game/src/resume/`. `render.ts` renders the page at build time from `game/src/data/resume.ts` (`vite-plugin-resume.ts`); `resume.css` is the design (tokens, both skins, glass, the silk scene, the bar, the journey); `main.ts` wires the credential tilt, the scroll spy, print, copy and the journey; `chrome.ts` (the skin toggle and the glass sheen) is shared with the blog. Skin key `pf.theme`, `dark` by default.
+- **Blog (`/blog/`, `/rss.xml`, `/404.html`):** Astro. `src/layouts/Base.astro` loads the résumé's `resume.css`, its `silk()` and `chrome.ts`; `src/styles/blog.css` adds only the reading parts. Posts are `src/content/blog/*.md` (an `_` prefix keeps a file out); `src/lib/posts.ts` sorts and dates them. The blog used to keep its own skin under `theme` (`black`/`white`, `day`/`night` before); the head script migrates it once.
+- **Game (`/play/`):** `game/play/index.html`, its own icon and share image in `game/public/play/`.
+- **Two public dirs, one `dist`:** Astro's `public/` (robots.txt, the old-URL redirects) and `game/public/` (favicons, the share images, the ticket shot) merge into one `dist`, the game's copied last. `tests/site.test.mjs` fails if both ever ship the same path (that is how the game's island icon became the whole site's favicon until v8).
+- **Private drafts:** `scratch/` is gitignored, and the repo is public. The payment-lineage post draft lives there until Naman approves it.
+
 ## Sibling repositories
 
-The v5 brief spanned three repositories, and this document is the single hand-off for all of them. All three are cloned under `C:\AntiG\`.
-
-**`Naman-Gururani.github.io` — the personal site** (`C:\AntiG\naman-gururani.github.io`, Astro 7)
-- **What it is:** the homepage and blog at naman-gururani.github.io, in the **Printstream** look — the CS2 weapon skin, from the design system in `C:\AntiG\DESIGN.md` ("Monochrome Pearlescence"): matte black and pearl white skins, a holographic accent kept for interactive states, chamfered cards with serial numbers, Geist / Inter / JetBrains Mono. The black/white toggle stores `theme` in localStorage as `black` or `white` and migrates the old `night`/`day` values once. `public/lineage/index.html` sends old `/lineage/` links to `/portfolio/` with their query and hash kept; it only works because no project repo named `lineage` exists any more.
-- **State:** `main` = `origin/main` at `c14b636`, clean. It deploys through Actions (`.github/workflows/deploy.yml`: `withastro/action` then `deploy-pages`) on every push to `main`, live about 40 s later.
-- **Commands:** `npm run build` · `npm test` (`node --test`, 4 tests: the theme migration and the redirect) · `npx astro preview --port 4321`, which **daemonizes — stop it with `npx astro preview stop`**. That repo's own `CLAUDE.md` says to run its dev server as `astro dev --background`.
-- **Left as is, on purpose:** the one blog post (1 Sept 2026) still calls the game "an island" — dated history, deliberately not rewritten; only its instruction to press a button that no longer exists was fixed. On the 404 page the primary button sits about 2 px taller than the outlined one (backlog 14).
+**`Naman-Gururani/portfolio`** (`C:\AntiG\lineage`): the game's old home. Its README says "moved"; its gh-pages holds only the redirects bundle (`redirects/`), which the owner deploys with `npx gh-pages`. `JARVIS.md` there (untracked) is what Jarvis reads at stand-up.
 
 **`Naman-Gururani` — the GitHub profile README** (`C:\AntiG\github-profile`)
-- **What it is:** an animated banner and a generic pixel developer at a desk, both generated by `scripts/art.mjs`; four stats cards the repo draws itself (`scripts/cards.mjs` + `scripts/github.mjs`, GraphQL) because the public github-readme-stats service is paused and renders broken cards; the contribution snake (`Platane/snk`, published to the `output` branch); link chips; and the blog feed between `BLOG-POST-LIST` markers that a bot rewrites.
-- **State:** local `main` at `ed4bcaa` is **3 commits behind** `origin/main` (`137578f`) — the stats bot's daily refreshes. Pull before touching it (gotcha 27). Live cards on 2026-09-25: contributions 1,479 including private work, pull requests 4, repositories (no forks) 8, followers 10.
-- **Workflows:** `blog-post-workflow.yml` (03:00 and 15:00 UTC); `cards.yml`, "Stats cards" (04:17 UTC — it renders, runs `npm test` against the fresh SVGs so a card whose number and label disagree fails the run, and commits only if something changed); `snake.yml`, "Contribution snake" (04:37 UTC). All three also run on `workflow_dispatch`.
-- **Commands:** `npm test` (`node --test`, 25 tests: art 4, cards 21) · `node scripts/art.mjs` regenerates the banner and desk SVGs · `node scripts/cards.mjs` renders the cards — it needs `GITHUB_TOKEN` in the environment, or `CARDS_FIXTURE=1` to render from `tests/fixtures/graphql.json` with no token, and it fetches everything before writing anything, so a failed run writes nothing · `node scripts/links.mjs` checks the README's links.
-- **The token (backlog 1):** `cards.yml` passes `secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN`. The owner's *Include private contributions* setting is on, so the contribution total, streak and heatmap count private work with any token; only the repository count and the language mix need `METRICS_TOKEN` to see private repos, and the current fine-grained token cannot (checkpoint #10).
-- **`SETUP.md`** in that repo is the owner-facing checklist for all of this.
-
-## Change inventory (snapshot 2026-09-25)
-
-What v5 changed in each repository, and what is deployed:
-
-| Repository | On `main` | Deployed as | What changed |
-|---|---|---|---|
-| `Naman-Gururani/portfolio` (this repo) | `9e23c5c..aa9d618`, 16 commits | gh-pages `6c23881`, built from `1695bf2` | action verbs, the nudge, the Missions sheet, the guided walk, the onboarding hint, the HUD wrap, the `/portfolio/` base path; the v5 spec, four plans, the rulings file, this handoff |
-| `Naman-Gururani.github.io` | `c698d08..c14b636`, 8 commits | the Actions deploy of `c14b636` | Printstream restyle of every page, the black/white skin toggle, `/portfolio/` links, the `/lineage/` redirect, copy that now calls the game a fairground, a redrawn favicon, per-skin code highlighting |
-| `Naman-Gururani` | `ef1a599..ed4bcaa`, 11 commits, then daily bot commits | GitHub renders `main` | the README rebuilt; `scripts/art.mjs`, `cards.mjs`, `github.mjs`, `links.mjs`; the `cards.yml` and `snake.yml` workflows; tests; `SETUP.md` |
+- **What it is:** an animated banner and a pixel developer at a desk, both generated by `scripts/art.mjs` (plus the ticket banner that links to `/play/`); four stats cards the repo draws itself (`scripts/cards.mjs` + `scripts/github.mjs`, GraphQL); the contribution snake (`Platane/snk`, published to the `output` branch); link chips; and the blog feed between `BLOG-POST-LIST` markers that a bot rewrites from `/rss.xml`.
+- **State (2026-12-01):** `main` is one commit ahead of `origin/main` (`ead023f`, the "Now" and "From the blog" headings), waiting for the owner's push. The bots commit daily, so pull before editing (gotcha 27).
+- **Workflows:** `blog-post-workflow.yml` (03:00 and 15:00 UTC); `cards.yml`, "Stats cards" (04:17 UTC, runs `npm test` against the fresh SVGs); `snake.yml` (04:37 UTC). All three also run on `workflow_dispatch`.
+- **Commands:** `npm test` (`node --test`, 26 tests) · `node scripts/art.mjs` · `node scripts/cards.mjs` (needs `GITHUB_TOKEN`, or `CARDS_FIXTURE=1`) · `node scripts/links.mjs` checks the README's links.
+- **The token (backlog 1):** `cards.yml` passes `secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN`; only the repository count and the language mix need `METRICS_TOKEN` to see private repos.
 
 ## How to run / resume
 
-**Fresh session:** run `/getcontext`. It reads this file, checks it against `git status` and the gates, and reports drift. Then read the newest checkpoint entry. Work happens on `main`.
+**Fresh session:** run `/getcontext`, then read the newest checkpoint entry. Work on a branch, then fast-forward `main`.
 
 ```bash
-cd C:/AntiG/lineage
-npm install
-npm run dev                                     # http://localhost:5173/portfolio/ — hot-reloads; fine for solo edits, never for scripted checks
-npm run build && npx vite preview --port 4173   # static preview — what every browser check, script and screenshot uses
-npx vitest run && npx tsc --noEmit              # gates: 73 files / 1182 tests; tsc clean
-npm run build && npx gh-pages -d dist           # deploy — USER-TRIGGERED ONLY → gh-pages → naman-gururani.github.io/portfolio
+cd C:/AntiG/naman-gururani.github.io
+npm ci && npm ci --prefix game
+npm test                         # site node --test, then game vitest
+npm run build                    # astro build, then the résumé and the game into the same dist
+npx astro preview --port 4321    # serves all of dist (/, /play/, /blog/); daemonizes: npx astro preview stop
+npm run dev:resume               # the résumé and the game on Vite (http://localhost:5173/ and /play/)
+git push origin main             # deploy: OWNER ONLY, through a `!` command; Actions builds and publishes
 ```
 
-- **Play-test URL:** `http://localhost:4173/portfolio/?fresh=1` — a clean save, straight into Bo's arrival. Flags: `&cheat=1` (a Skip button in every game), `&word=kafka` (fixes the Wordle answer), `&duck=gold` (the rare catch), `&st=1` (timer stepping for scripts; distorts the feel). A fresh save is seeded only from the title screen. Saves live in localStorage under `nw2.save.v4`, keyed to the origin, so the move from `/lineage/` to `/portfolio/` kept every save.
-- **Scripted browser checks** — all in gitignored `scratch/`, all need the preview on :4173, and all drive `playwright-core` from `C:/Users/Naman/AppData/Local/npm-cache/_npx/9833c18b2d85bc59/node_modules/playwright-core` with `chromium.launch({ channel: 'chrome', headless: true })`:
-  - v4: `recheck.cjs` (the whole story spine) and `recheck2..7.cjs` (feedback items, HUD focus and layout, the Skills card, the phone layout).
-  - v5: `recheck-guide.cjs` (the guided walk at 390×844 touch); `demo/walkthrough.cjs [--local] [home game phone profile]` (a scripted playthrough recorded as video — `--local` targets the previews, no flag targets the live site); `demo/encode.cjs` (title cards and H.264 into `demo/final/`); `demo/livecheck.cjs` (the live site after a publish).
-  - If the Playwright MCP says its browser is in use, these scripts are the fallback (gotcha 14).
-- **Recording video** needs a working ffmpeg, because Playwright's cached one is broken here (gotcha 22): `npm i ffmpeg-static` into any folder, copy its `ffmpeg.exe` to `<dir>/ffmpeg-1011/ffmpeg-win64.exe`, and run the recorder with `PLAYWRIGHT_BROWSERS_PATH=<dir>`. The `--local` walkthrough also needs the site's preview on :4321 (`npx astro preview --port 4321` in that repo; `npx astro preview stop` afterwards).
-- **Calling the GitHub API:** gotchas 24 and 25 — `MSYS_NO_PATHCONV=1` in Git Bash, and the token from `git credential fill`, used in-process only.
-- **The other two repos:** see "Sibling repositories" above. Pull the profile repo before you edit it.
-- **The v5 walkthrough videos** are in `scratch/demo/final/`, which is gitignored: `naman-portfolio-walkthrough.mp4` (3:13, 78 MB), `naman-portfolio-walkthrough-share.mp4` (the same at 27 MB), `naman-portfolio-phone.mp4` (1:37) and `naman-github-profile.mp4` (0:28). The share, phone and profile cuts were also sent to the owner's device on 2026-09-23. The 78 MB full-quality walkthrough was too big to send (gotcha 26), so this machine holds the only copy.
+- **Play-test URL:** `http://127.0.0.1:4321/play/?fresh=1`. Flags: `&cheat=1` (a Skip button in every game), `&word=kafka` (fixes the Wordle answer), `&duck=gold`, `&st=1` (timer stepping for scripts). The résumé forwards any of them to `/play/`, so `/?word=kafka` still works. Saves live in localStorage under `nw2.save.v4`.
+- **Scripted browser checks:** `playwright-core` from `C:/Users/Naman/AppData/Local/npm-cache/_npx/9833c18b2d85bc59/node_modules/playwright-core`, `chromium.launch({ channel: 'chrome', headless: true })`, against the astro preview. The game also needs `args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']`. The body has `overflow-x: hidden`, so check phone overflow element by element, not with `scrollWidth`. Take full-page shots with reduced motion: the scroll-driven reveals leave unrevealed sections blank.
+- **Calling the GitHub API:** gotchas 24 and 25: `MSYS_NO_PATHCONV=1` in Git Bash, and the token from `git credential fill`, used in-process only.
 
 ## Backlog (ordered; each item actionable cold)
 
@@ -209,11 +195,11 @@ npm run build && npx gh-pages -d dist           # deploy — USER-TRIGGERED ONLY
 9. **A test for the guided walk's stuck path:** `guideStuck()`'s single re-route and `guideFallback()`'s ticket re-check (gotcha 19) were only hand-traced. Build a grid that goes solid mid-walk in `tests/guide.test.ts`, or a scripted pass that boxes the player in behind the coaster spans.
 10. **A11y follow-ups:** the map's undiscovered pins are all Tab stops named "Undiscovered attraction" (roving tabindex exists — consider skipping them); `.hud-right { order: -1 }` reorders the HUD visually but not the tab order at ≤720px (gotcha 20); `tests/index-html.test.ts` pins a fixed list of facts rather than asserting that no unpinned fact exists, so a new technology added to `index.html` would pass.
 11. **Music and SFX listen-through:** bus levels in `src/audio/engine.ts` (`setMuted` gates the master bus; `applyGains` is the single gain computation).
-12. **An OG image** for `index.html` — the welcome card over the midway.
+12. ~~An OG image~~ **Done in v8:** `game/public/play/og.jpg`, the welcome card over the fair, 1200×630.
 
 **Small, in the sibling repos:**
 13. **The profile workflow's log line is wrong for this account.** `cards.yml` prints "using the default GITHUB_TOKEN: private contributions will not be counted", and its header comment says the same, but private contributions are counted with any token here (checkpoint #10). Reword both to say the token affects the repository count and the language mix. Pull first (gotcha 27).
-14. **The site's 404 buttons:** the primary button sits about 2 px taller than the outlined one, because `.btn.primary` sets `border: 0`. Pre-existing, left alone.
+14. ~~The site's 404 buttons~~ **Moot since v8:** the 404 was rebuilt in glass.
 
 **Left standing on purpose — no action unless the owner asks:**
 15. **Esc then Space re-opens a HUD panel.** That is the HUD's deliberate keyboard-focus policy (gotcha 6 is its intentional half); desktop only.
@@ -341,3 +327,9 @@ Gates after the round: `npx vitest run` 66 files / 1101 tests · `tsc --noEmit` 
 All eight are documentation edits to tracked files. There is no code change. The only thing outside git that could be lost is the 78 MB full-quality walkthrough in gitignored `scratch/demo/final/`, because this machine holds the only copy. The owner's device has the other three videos. `git diff` shows every change; commit when you want them kept in history.
 
 **Next:** nothing is in flight in this repo. The owner's backlog 1, the token, is the only open thread anywhere. After that, pick from the backlog; item 6, the night tint, is the first code item.
+
+### 2026-11-16 → 2026-12-01 — v6 to v8: the résumé site, one repo, the blog in glass — CHECKPOINT #11
+- **v6, v6.1, v6.2 (16–20 Nov):** the résumé site (glass, dark by default, rendered at build time from `game/src/data/resume.ts`) went live at `/portfolio/` with the game at `/portfolio/play/`. Naman's feedback rounds made the intro about him rather than his job, turned the Barclays years into chapters that open as you scroll, swapped the glass balls for silk lines, and added blog tiles and coursework.
+- **v7 (28 Nov):** one repo for everything: the résumé at `/`, the game at `/play/`, the blog at `/blog/`. The game's history came across with `git subtree`; old URLs redirect (`public/lineage/`, `public/portfolio/`, and the old repo's gh-pages bundle).
+- **v7.1 (29 Nov):** the résumé matches the one Naman is submitting; Jarvis and RemindMe added; Safe Stride removed from the résumé (the game's Prize Tent still shows it; his call).
+- **v8 (1 Dec, `78470c8`):** the blog wears the résumé's glass (the shared stylesheet and `chrome.ts`; one skin key; old blog skins migrate once). The old hub's names are gone from titles, the feed and `og:site_name`. Résumé→blog links are same-tab paths. `UPDATED` drives the footer and the JSON-LD date. The favicon collision is fixed: the site has the NG mark, the game a Ferris wheel at `/play/favicon.svg`. The game's welcome pitch said "I build real-time systems that move money", which Naman had rejected for the résumé in v6.1; it now opens with the résumé's headline. Also `/play/og.jpg`, `robots.txt`, post #1's stale notes, and the profile README's headings (`ead023f`). Verified: both suites, the build, and screenshots in both skins at 1440 and 390 px; print; the skin carrying between the résumé and the blog both ways; the résumé's layout unchanged against live (same section offsets, same 9,660 px height).

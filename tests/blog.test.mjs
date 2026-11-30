@@ -10,13 +10,22 @@ const notFound = read('src/pages/404.astro')
 const rss = read('src/pages/rss.xml.js')
 const pages = { base, post, index, notFound, rss }
 
-test('a post is shared as an article, with its date and a picture', () => {
+test('a post is shared as an article, with a picture', () => {
   assert.match(post, /ogType="article"/)
-  assert.match(post, /publishedTime=\{post\.data\.pubDate\}/)
   assert.match(base, /property="og:type" content=\{ogType\}/)
-  assert.match(base, /property="article:published_time"/)
   assert.match(base, /property="og:image" content=\{image\}/)
   assert.match(base, /name="twitter:card" content="summary_large_image"/)
+})
+
+test('no post says when it was written: not on the page, in a link preview or in the feed', () => {
+  // Naman, 1 Dec 2026: no timestamps of when he wrote them. pubDate stays in
+  // the frontmatter only to put the newest post first (src/lib/posts.ts).
+  for (const [name, src] of Object.entries({ base, post, index, rss })) {
+    assert.doesNotMatch(src, /<time|fmtDate|pubDate|updatedDate|published_time|modified_time/, name)
+  }
+  const posts = read('src/lib/posts.ts')
+  assert.doesNotMatch(posts, /export (function|const) (fmtDate|isoDate)/)
+  assert.doesNotMatch(read('src/content.config.ts'), /updatedDate/)
 })
 
 test('every page wears the résumé: its stylesheet, its silk scene, its bar and footer', () => {

@@ -49,7 +49,8 @@ export type Chapter = {
   tags: string[]
 }
 export type Activity = { what: string; where: string; when: string; detail?: string }
-export type Post = { title: string; href: string; date: string; description: string; tags: string[] }
+/** A blog post's tile. No date: the blog shows none (Naman, 1 Dec 2026); newest first by hand. */
+export type Post = { title: string; href: string; description: string; tags: string[] }
 
 const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.enlacey.app'
 
@@ -419,21 +420,18 @@ export const POSTS: Post[] = [
   {
     title: 'Exactly one provider gets the job: first-accept-wins in Postgres',
     href: 'https://naman-gururani.github.io/blog/exactly-one-provider-gets-the-job/',
-    date: '2026-11-28',
     description: 'How Enlacey makes sure that when a job goes out to ten providers at once, exactly one of them ends up with the booking, using four layers in plain Postgres.',
     tags: ['postgres', 'concurrency', 'typescript', 'enlacey'],
   },
   {
     title: 'Searching in Hinglish: typo-proof search in plain Postgres',
     href: 'https://naman-gururani.github.io/blog/searching-in-hinglish/',
-    date: '2026-11-28',
     description: 'How Enlacey turns queries like plamber, nal theek karne wala and बिजली into the right trade with full-text, trigram and edit-distance matching in one Postgres database, and why its vector search is built but switched off.',
     tags: ['postgres', 'search', 'pgvector', 'enlacey'],
   },
   {
     title: 'Building a portfolio you can walk around',
     href: 'https://naman-gururani.github.io/blog/building-a-portfolio-thats-a-game/',
-    date: '2026-09-01',
     description: 'Why my portfolio is a pixel-art world built with Phaser, and what one palette, a day/night cycle and a Skip button taught me about shipping.',
     tags: ['phaser', 'typescript', 'design'],
   },

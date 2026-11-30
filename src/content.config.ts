@@ -8,8 +8,9 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    // Orders the posts, newest first. Never shown: the blog carries no dates
+    // (Naman, 1 Dec 2026), so posts keep no "last updated" date either.
     pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),

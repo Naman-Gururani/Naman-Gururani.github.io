@@ -35,8 +35,6 @@ export function fmtDate(d: string): string {
   return m ? `${MONTHS[Number(m) - 1]} ${y}` : y
 }
 
-const time = (d: string) => `<time datetime="${esc(d)}">${esc(fmtDate(d))}</time>`
-
 const isExternal = (href: string) => /^https?:\/\//.test(href)
 /** The record keeps full URLs (the game and the structured data need them), but
  *  the blog is this site too: on the page its links become paths, in the same tab. */
@@ -173,7 +171,7 @@ function blog(): string {
     'Blog',
     `<div class="blog-grid">${POSTS.map(
       (p) => `<article class="blog-tile glass">
-<p class="blog-meta">${time(p.date)}${p.tags.length ? ` · ${p.tags.map(esc).join(' · ')}` : ''}</p>
+${p.tags.length ? `<p class="blog-meta">${p.tags.map(esc).join(' · ')}</p>` : ''}
 <h3>${link(p.href, p.title, 'blog-title')}</h3>
 <p class="blog-desc">${esc(p.description)}</p>
 <p class="blog-go" aria-hidden="true">Read →</p>

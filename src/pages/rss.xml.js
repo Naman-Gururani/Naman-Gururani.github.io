@@ -1,6 +1,8 @@
 import rss from '@astrojs/rss';
 import { publishedPosts } from '../lib/posts';
 
+// No dates on the items: the blog shows none, here or on its pages
+// (Naman, 1 Dec 2026). The items still come newest first.
 export async function GET(context) {
   const posts = await publishedPosts();
   return rss({
@@ -10,7 +12,6 @@ export async function GET(context) {
     site: context.site,
     items: posts.map((post) => ({
       title: post.data.title,
-      pubDate: post.data.pubDate,
       description: post.data.description,
       link: `/blog/${post.id}/`,
       categories: post.data.tags,

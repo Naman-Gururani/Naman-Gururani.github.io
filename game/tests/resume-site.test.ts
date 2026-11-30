@@ -25,6 +25,14 @@ describe('v8: the résumé and the blog are one site', () => {
     expect(doc.querySelectorAll('body a[href^="https://naman-gururani.github.io"]')).toHaveLength(0)
   })
 
+  it('shows no dates on the blog tiles', () => {
+    // Naman, 1 Dec 2026: no timestamps of when he wrote the posts
+    expect(doc.querySelectorAll('#blog time')).toHaveLength(0)
+    for (const p of R.POSTS) expect(p).not.toHaveProperty('date')
+    // the tags still say what each one is about
+    expect(doc.querySelector('#blog .blog-meta')?.textContent).toBe('postgres · concurrency · typescript · enlacey')
+  })
+
   it('still opens other sites in a new tab', () => {
     const out = [...doc.querySelectorAll('body a[href^="https://github.com/"]')]
     expect(out.length).toBeGreaterThan(0)

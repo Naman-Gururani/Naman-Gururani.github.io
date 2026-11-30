@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { fmtDate, isoDate, publishedPosts, readingMinutes } from '../../lib/posts';
+import { publishedPosts, readingMinutes } from '../../lib/posts';
 
 const posts = await publishedPosts();
 // The newest post gets the wide tile, with its sections listed beside it.
@@ -31,8 +31,6 @@ const latestSections = posts[0]
           <div class="tile-main">
             <p class="blog-meta">
               {i === 0 && <span class="latest">Latest</span>}
-              <time datetime={isoDate(post.data.pubDate)}>{fmtDate(post.data.pubDate)}</time>
-              <span aria-hidden="true"> · </span>
               {readingMinutes(post)} min read
             </p>
             <h2><a class="blog-title" href={`/blog/${post.id}/`}>{post.data.title}</a></h2>

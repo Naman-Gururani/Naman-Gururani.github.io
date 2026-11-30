@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { fmtDate, isoDate, publishedPosts, readingMinutes, type Post } from '../../lib/posts';
+import { publishedPosts, readingMinutes, type Post } from '../../lib/posts';
 // The author card says what the résumé says, from the same record.
 import { CARD, PERSON } from '../../../game/src/data/resume';
 
@@ -31,8 +31,6 @@ const showToc = sections.length >= 3;
   description={post.data.description}
   current="blog"
   ogType="article"
-  publishedTime={post.data.pubDate}
-  modifiedTime={post.data.updatedDate}
 >
   <article class="entry">
     <header class="entry-head">
@@ -40,15 +38,7 @@ const showToc = sections.length >= 3;
       <h1 class="entry-title">{post.data.title}</h1>
       <p class="entry-dek">{post.data.description}</p>
       <div class="entry-meta">
-        <p class="label">
-          <time datetime={isoDate(post.data.pubDate)}>{fmtDate(post.data.pubDate, 'long')}</time>
-          <span aria-hidden="true"> · </span>{readingMinutes(post)} min read
-          {post.data.updatedDate && (
-            <>
-              <span aria-hidden="true"> · </span>updated <time datetime={isoDate(post.data.updatedDate)}>{fmtDate(post.data.updatedDate, 'long')}</time>
-            </>
-          )}
-        </p>
+        <p class="label">{readingMinutes(post)} min read</p>
         <ul class="chips" aria-label="Tags">
           {post.data.tags.map((t) => <li class="chip sm">{t}</li>)}
         </ul>

@@ -2,7 +2,6 @@
 title: "Building a portfolio you can walk around"
 description: "Why my portfolio is a pixel-art open world built with Phaser — and what one palette, a day/night cycle, and a Skip button taught me about shipping."
 pubDate: 2026-09-01
-updatedDate: 2026-12-01
 tags: ["phaser", "typescript", "design"]
 ---
 

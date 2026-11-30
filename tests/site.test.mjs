@@ -45,5 +45,4 @@ test('the first post no longer describes the site as it used to be', () => {
   // and the posts it promised are out: it links to them
   assert.match(md, /\]\(\/blog\/searching-in-hinglish\/\)/)
   assert.match(md, /\]\(\/blog\/exactly-one-provider-gets-the-job\/\)/)
-  assert.match(md, /^updatedDate: 2026-12-01$/m)
 })

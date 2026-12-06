@@ -154,7 +154,7 @@ export const JOURNEY: Chapter[] = [
     datetime: '2026',
     role: 'Data & Backend Engineer · BA4',
     title: 'The payment lineage engine',
-    lead: 'Our platform takes payment data from about 20 source systems, and each one records a payment under its own ID. The lineage engine works out, live, which events belong to the same payment and rebuilds its whole journey. Showing that path is the main point of our platform: it’s built so clients and other teams can see where a payment went, and so the payments team can trace its whole life cycle in an incident, to fix the problem or prove nothing was lost. I designed it from a blank page, I own it end to end, and it’s in production.',
+    lead: 'Our platform takes payment data from about 20 source systems, and each one records a payment under its own ID. The lineage engine works out, live, which events belong to the same payment and rebuilds its whole journey. Showing that path is the main point of our platform: it’s built so clients and other teams can see where a payment went, and so the payments team can trace its whole life cycle in an incident, to fix the problem or prove nothing was lost. I designed it from a blank page and I own it end to end, and I’ve written up [how it works](https://naman-gururani.github.io/blog/tracing-a-payment-across-systems/).',
     metrics: [
       { value: '~20', label: 'source systems, by design' },
       { value: '100s of millions', label: 'payments a day, in testing' },
@@ -165,7 +165,7 @@ export const JOURNEY: Chapter[] = [
       'One bad write corrupts a payment’s history.',
     ],
     points: [
-      'Union-find groups related events, so chains can merge cleanly.',
+      'An index from every ID to its payment lets each event find its chain in one lookup. When one event links two chains, they merge.',
       'Lua scripts update the live state in Redis atomically, and distributed locks guard every merge.',
       'A second tier on DynamoDB keeps what outlives the in-memory store.',
       'I gathered the requirements from several business analysts, built the cost model for approval, and ran system and performance testing with two partner teams.',
@@ -417,6 +417,12 @@ export const SKILLS: { label: string; items: string[] }[] = [
 ]
 
 export const POSTS: Post[] = [
+  {
+    title: 'Tracing a payment’s journey across many systems with no shared ID',
+    href: 'https://naman-gururani.github.io/blog/tracing-a-payment-across-systems/',
+    description: 'A payment passes through several systems, and each one knows it by a different ID. This is how a streaming service follows it from start to finish in real time, and what broke along the way.',
+    tags: ['streaming', 'redis', 'kafka', 'distributed-systems'],
+  },
   {
     title: 'Exactly one provider gets the job: first-accept-wins in Postgres',
     href: 'https://naman-gururani.github.io/blog/exactly-one-provider-gets-the-job/',

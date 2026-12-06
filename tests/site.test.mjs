@@ -46,3 +46,16 @@ test('the first post no longer describes the site as it used to be', () => {
   assert.match(md, /\]\(\/blog\/searching-in-hinglish\/\)/)
   assert.match(md, /\]\(\/blog\/exactly-one-provider-gets-the-job\/\)/)
 })
+
+test('the lineage engine post is out, without its private notes', () => {
+  const md = read('src/content/blog/tracing-a-payment-across-systems.md')
+  // Naman, 7 Dec 2026: tested at hundreds of millions a day; nothing on whether it is in production
+  assert.doesNotMatch(md, /<!--|\[CHECK\]|PRIVATE|for you only|in production|production script/i)
+  assert.match(md, /tested at hundreds of millions of events a day/)
+  // and why it is Redis and DynamoDB: no Postgres or MongoDB on that cloud, and a tight end-to-end SLA
+  assert.match(md, /^## Why Redis, and not Postgres$/m)
+  assert.match(md, /MongoDB/)
+  assert.match(md, /SLA/)
+  // the old outline it replaces is gone
+  assert.throws(() => read('src/content/blog/_exactly-once-correlation.md'))
+})

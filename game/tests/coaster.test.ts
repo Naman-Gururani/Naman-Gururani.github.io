@@ -178,7 +178,7 @@ describe('coaster stops', () => {
   it('4 · the lineage engine, kicker cut from its own content kicker', () => {
     const s = at(3)
     const c = zone('lineage').content
-    expect(s.kicker).toBe('IN PRODUCTION')
+    expect(s.kicker).toBe('TESTED AT SCALE')
     expect(c.kicker).toContain(s.kicker)
     expect(s.title).toBe(c.title)
     expect(s.title).toContain('Payment Lineage Engine')
@@ -198,7 +198,7 @@ describe('coaster stops', () => {
   })
 
   it('rides the beats in résumé order, oldest first', () => {
-    expect(COASTER_STOPS.map((s) => s.kicker)).toEqual(['2020', '2023', '2024', 'IN PRODUCTION', 'LIVE'])
+    expect(COASTER_STOPS.map((s) => s.kicker)).toEqual(['2020', '2023', '2024', 'TESTED AT SCALE', 'LIVE'])
   })
 })
 

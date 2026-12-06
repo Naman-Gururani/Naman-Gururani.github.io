@@ -30,7 +30,7 @@ describe('v8: the résumé and the blog are one site', () => {
     expect(doc.querySelectorAll('#blog time')).toHaveLength(0)
     for (const p of R.POSTS) expect(p).not.toHaveProperty('date')
     // the tags still say what each one is about
-    expect(doc.querySelector('#blog .blog-meta')?.textContent).toBe('postgres · concurrency · typescript · enlacey')
+    expect(doc.querySelector('#blog .blog-meta')?.textContent).toBe(R.POSTS[0].tags.join(' · '))
   })
 
   it('still opens other sites in a new tab', () => {
@@ -79,5 +79,42 @@ describe('v8: the résumé and the blog are one site', () => {
     // the site's own mark: the NG monogram from the résumé's bar
     expect(read('public/favicon.svg')).toMatch(/NG monogram/)
     expect(existsSync(resolve(__dirname, '../public/favicon.ico'))).toBe(true)
+  })
+})
+
+// v8.1 — the lineage engine post goes out (7 Dec 2026). Naman's answers: say it
+// was tested at hundreds of millions a day and not whether it is in production;
+// union-find gets no more credit than it earns; the post is linked from the chapter.
+describe('v8.1: the lineage engine, as Naman put it', () => {
+  const lineage = R.JOURNEY.find((c) => c.id === 'ch-lineage')!
+  const said = [lineage.lead, ...lineage.points, ...lineage.metrics.map((m) => `${m.value} ${m.label}`)].join(' ')
+
+  it('says it was tested at hundreds of millions a day, and not whether it is in production', () => {
+    expect(said).not.toMatch(/in production/i)
+    expect(lineage.metrics).toContainEqual({ value: '100s of millions', label: 'payments a day, in testing' })
+  })
+
+  it('does the same in the game: the lineage card and its coaster stop', async () => {
+    const { ZONES } = await import('../src/data/content')
+    const card = ZONES.find((z) => z.id === 'lineage')!.content
+    expect(`${card.kicker} ${(card.body ?? []).join(' ')}`).not.toMatch(/in production/i)
+    expect(card.kicker).toBe('PROJECT · TESTED AT SCALE')
+    expect((card.body ?? [])[0]).toContain('tested at scale on hundreds of millions of records a day')
+  })
+
+  it('gives union-find no more credit than it earns', () => {
+    expect(said).not.toMatch(/union-find/i)
+  })
+
+  it('links the write-up from the chapter, in the same tab', () => {
+    const a = doc.querySelector('#ch-lineage .ch-lead a')
+    expect(a?.getAttribute('href')).toBe('/blog/tracing-a-payment-across-systems/')
+    expect(a?.hasAttribute('target')).toBe(false)
+  })
+
+  it('shows the three newest posts, then All posts', () => {
+    const titles = [...doc.querySelectorAll('#blog .blog-tile .blog-title')].map((a) => a.textContent)
+    expect(titles).toEqual(R.POSTS.slice(0, 3).map((p) => p.title))
+    expect(titles[0]).toBe('Tracing a payment’s journey across many systems with no shared ID')
   })
 })

@@ -94,7 +94,8 @@ describe('projects and the blog', () => {
   it('shows each blog post as a tile under a "Blog" heading', () => {
     expect(text('#blog h2')).toBe('Blog')
     const tiles = doc.querySelectorAll('#blog .blog-tile')
-    expect(tiles.length).toBe(R.POSTS.length)
+    // the three newest fill one row; the All posts tile has the rest (v8.1)
+    expect(tiles.length).toBe(Math.min(3, R.POSTS.length))
     // same site since v8: a path, and the same tab
     for (const t of tiles) expect(t.querySelector('a[href^="/blog/"]:not([target])')).not.toBeNull()
   })

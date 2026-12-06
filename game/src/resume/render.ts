@@ -169,7 +169,7 @@ function blog(): string {
     'blog',
     '02',
     'Blog',
-    `<div class="blog-grid">${POSTS.map(
+    `<div class="blog-grid">${POSTS.slice(0, 3).map(
       (p) => `<article class="blog-tile glass">
 ${p.tags.length ? `<p class="blog-meta">${p.tags.map(esc).join(' · ')}</p>` : ''}
 <h3>${link(p.href, p.title, 'blog-title')}</h3>
@@ -230,7 +230,7 @@ function chapter(c: Chapter): string {
 <p class="ch-when">${c.datetime ? `<time datetime="${esc(c.datetime)}">${esc(c.when)}</time>` : esc(c.when)}</p>
 <h3 class="ch-title">${esc(c.title)}</h3>
 <p class="ch-role">${esc(c.role)}</p>
-<p class="ch-lead">${esc(c.lead)}</p>
+<p class="ch-lead">${prose(c.lead)}</p>
 ${metrics}
 </div>
 ${more ? `<div class="ch-more" id="${c.id}-more"><div class="ch-inner">${more}</div></div>` : ''}

@@ -198,11 +198,11 @@ export const ZONES: Zone[] = [
     ty: 42,
     accent: 0x5eead4,
     content: {
-      kicker: 'PROJECT · IN PRODUCTION',
+      kicker: 'PROJECT · TESTED AT SCALE',
       title: 'Real-time Payment Lineage Engine',
       sub: 'Barclays',
       body: [
-        'A backend engine that reconstructs the complete lineage of every payment — every system it touched, in order — across highly decoupled services. Each hop guarantees exactly one upstream and one downstream; the engine stitches those single links into an end-to-end path, continuously, designed to scale to hundreds of millions of records a day.',
+        'A backend engine that reconstructs the complete lineage of every payment — every system it touched, in order — across highly decoupled services. Each hop guarantees exactly one upstream and one downstream; the engine stitches those single links into an end-to-end path, continuously, tested at scale on hundreds of millions of records a day.',
       ],
       chips: ['Apache Flink', 'Apache Kafka', 'Redis', 'DynamoDB'],
     },

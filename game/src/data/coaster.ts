@@ -248,7 +248,7 @@ function splitRoles(body: string[]): { sde: Role; intern: Role } {
 const firstYear = (s: string): string => /\b(\d{4})\b/.exec(s)?.[1] ?? ''
 /** A role headline without its trailing date segment: 'X · Barclays · Aug 2024 — now' → 'X · Barclays'. */
 const beforeDate = (head: string): string => head.split(' · ').slice(0, -1).join(' · ')
-/** The specific half of a content kicker: 'PROJECT · IN PRODUCTION' → 'IN PRODUCTION'. */
+/** The specific half of a content kicker: 'PROJECT · TESTED AT SCALE' → 'TESTED AT SCALE'. */
 const kickerTail = (id: string): string => (contentOf(id).kicker ?? '').split(' · ').slice(-1)[0]
 /** Everything before the first parenthesis: 'B.Tech CSE · SRM IST (2020–2024)' → 'B.Tech CSE · SRM IST'. */
 const beforeParen = (s: string): string => {
@@ -284,7 +284,7 @@ const ROLES = splitRoles(bodyOf('experience'))
 /**
  * Five milestones in résumé order, each pinned to the piece of track that tells
  * it: the climb is the degree, the crest is the internship, the camelback is
- * the job, the loop's exit is the engine in production, the run home is
+ * the job, the loop's exit is the engine, tested at scale, the run home is
  * Enlacey, live.
  */
 function buildStops(): Stop[] {

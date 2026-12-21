@@ -58,7 +58,7 @@ Every fact on the page comes from one of these sources:
 | Internship | DevOps Intern, Jun–Aug 2023, converted to a full-time offer | CT, FS |
 | Full time | Since Aug 2024 | CT |
 | Promotion | BA3 → BA4, 2025 | FS |
-| Degree | B.Tech, Computer Science and Engineering, SRM Institute of Science and Technology, Delhi-NCR campus, 2020–2024 (completed May 2024) | FS, RC |
+| Degree | B.Tech, Computer Science and Engineering, SRM Institute of Science and Technology, Kattankulathur, 2020–2024 (completed May 2024) | FS, RC |
 | CGPA | 9.63 / 10, as issued, never converted; SGPA 10.00 in two semesters | FS |
 | Rank | "Among the top 5% of rank holders, B.Tech CSE, batch 2020–2024", certified by the Controller of Examinations. The certificate gives no cohort size, so none is shown. | RC (Naman's "~4000+ across all branches" is not on the certificate) |
 | Paper | "Healthcare Assistance Using AIML", co-authored with Ms. Anjali Malik (SRM), from the major project he led. Venue, year and DOI are not yet known, so they are shown nowhere until Naman gives them. | FS |

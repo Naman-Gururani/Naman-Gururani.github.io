@@ -43,7 +43,7 @@ describe('v8: the résumé and the blog are one site', () => {
     expect(R.UPDATED).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     const ld = JSON.parse(doc.querySelector('script[type="application/ld+json"]')?.textContent ?? '{}')
     expect(ld.dateModified).toBe(R.UPDATED)
-    expect(doc.querySelector('.foot')?.textContent).toContain('Updated Nov 2026')
+    expect(doc.querySelector('.foot')?.textContent).toContain('Updated Dec 2026')
   })
 
   it('keeps the skin toggle and the glass sheen in a module the blog can load too', () => {
@@ -116,5 +116,16 @@ describe('v8.1: the lineage engine, as Naman put it', () => {
     const titles = [...doc.querySelectorAll('#blog .blog-tile .blog-title')].map((a) => a.textContent)
     expect(titles).toEqual(R.POSTS.slice(0, 3).map((p) => p.title))
     expect(titles[0]).toBe('Tracing a payment’s journey across many systems with no shared ID')
+  })
+})
+
+// 22 Dec 2026 — the university is written the way the degree certificate
+// addresses it (SRM Nagar, Kattankulathur) and the way his résumé does. The
+// certificate names no campus, so the page claims none.
+describe('v8.2: the university, as the degree has it', () => {
+  it('says Kattankulathur, and names no campus', () => {
+    const edu = doc.querySelector('#education')?.textContent ?? ''
+    expect(edu).toContain('Kattankulathur')
+    expect(doc.body.textContent).not.toMatch(/NCR|campus/i)
   })
 })

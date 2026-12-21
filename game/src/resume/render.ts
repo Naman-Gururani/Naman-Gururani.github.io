@@ -192,7 +192,7 @@ function education(): string {
     `<article class="edu glass">
 <span class="serial" aria-hidden="true">PS-EDU-24</span>
 <h3>${esc(e.school)}</h3>
-<p class="edu-degree">${esc(e.degree)} · ${esc(e.campus)} · <time datetime="${e.from}">${e.from}</time>–<time datetime="${e.to}">${e.to}</time></p>
+<p class="edu-degree">${esc(e.degree)} · ${esc(e.place)} · <time datetime="${e.from}">${e.from}</time>–<time datetime="${e.to}">${e.to}</time></p>
 <dl class="edu-facts">
 <div><dt>CGPA</dt><dd class="big">${esc(e.cgpa)}</dd></div>
 <div><dt>Rank</dt><dd>${esc(e.rank)}<span class="src">${esc(e.rankSource)}</span></dd></div>

@@ -316,7 +316,9 @@ export const PROJECTS: Project[] = [
 
 export const EDUCATION = {
   school: 'SRM Institute of Science and Technology',
-  campus: 'Delhi-NCR campus',
+  /** As the degree certificate addresses the university; it names no campus,
+   *  so this isn't called one (Naman, 22 Dec 2026). */
+  place: 'Kattankulathur',
   degree: 'B.Tech, Computer Science and Engineering',
   from: '2020',
   to: '2024',
@@ -443,6 +445,6 @@ export const POSTS: Post[] = [
   },
 ]
 
-/** The day the résumé's content last changed (v7.1). The footer shows the
+/** The day the résumé's content last changed (v8.2). The footer shows the
  *  month; the structured data carries the day. */
-export const UPDATED = '2026-11-29'
+export const UPDATED = '2026-12-22'
